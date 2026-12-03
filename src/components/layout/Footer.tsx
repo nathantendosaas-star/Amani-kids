@@ -18,7 +18,7 @@ export function Footer() {
               <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
             </address>
             <a className="amani-footer-contact" href={waLink(`Hello ${SITE.name}! I have a question about an outfit.`)} target="_blank" rel="noopener noreferrer">
-              Talk to us on WhatsApp <span aria-hidden="true">↗</span>
+              Talk to us on WhatsApp
             </a>
           </div>
 
@@ -39,9 +39,9 @@ export function Footer() {
 
           <nav className="amani-footer-column" aria-label="Follow along">
             <h3>FOLLOW ALONG</h3>
-            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a href={SITE.tiktok} target="_blank" rel="noopener noreferrer">TikTok ↗</a>
-            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">Find the store ↗</a>
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={SITE.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">Find the store</a>
           </nav>
         </div>
 
