@@ -67,7 +67,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`z-50 bg-[var(--ivory)]/95 backdrop-blur-sm border-b border-[var(--line)] transition-all duration-300 ${location.pathname === "/" ? "amani-home-header" : "sticky top-0"} ${location.pathname === "/" && !heroVisible ? "amani-home-header-scrolled" : ""} ${
+        className={`z-50 bg-[var(--ivory)]/95 backdrop-blur-sm border-b border-[var(--line)] transition-all duration-300 ${location.pathname === "/" ? "amani-home-header" : "sticky top-0"} ${location.pathname === "/" && heroVisible ? "amani-home-header-over-hero" : ""} ${location.pathname === "/" && !heroVisible ? "amani-home-header-scrolled" : ""} ${
           scrolled ? "shadow-[0_2px_12px_rgba(30,26,27,0.05)]" : ""
         }`}
       >
