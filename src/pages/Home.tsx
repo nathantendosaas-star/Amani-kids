@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ProductGrid } from "../components/product/ProductGrid";
@@ -13,62 +13,6 @@ export function Home() {
     const featured = liveProducts.filter((p) => p.featured || p.publishedAt !== null);
     return (featured.length >= 8 ? featured : liveProducts).slice(0, 8);
   }, [liveProducts]);
-
-  useEffect(() => {
-    const stage = document.querySelector<HTMLElement>(".amani-hero-stage");
-    const heroImage = stage?.querySelector<HTMLElement>(".amani-hero-artwork-image");
-    let frame = 0;
-
-    const updateParallax = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        if (!stage || !heroImage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const distance = Math.max(0, -stage.getBoundingClientRect().top);
-        const offset = Math.min(96, distance * 0.2);
-        heroImage.style.setProperty("--amani-parallax-y", `${offset.toFixed(2)}px`);
-      });
-    };
-
-    updateParallax();
-    window.addEventListener("scroll", updateParallax, { passive: true });
-    window.addEventListener("resize", updateParallax);
-
-    const revealTargets = document.querySelectorAll<HTMLElement>(
-      ".amani-intro, .amani-departments, .amani-age-story, .amani-featured, .amani-visit, .amani-department-card"
-    );
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      revealTargets.forEach((target) => target.classList.add("is-in-view"));
-    } else {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in-view");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-
-      revealTargets.forEach((target) => {
-        target.classList.add("amani-reveal-ready");
-        observer.observe(target);
-      });
-
-      return () => {
-        observer.disconnect();
-        cancelAnimationFrame(frame);
-        window.removeEventListener("scroll", updateParallax);
-        window.removeEventListener("resize", updateParallax);
-      };
-    }
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", updateParallax);
-      window.removeEventListener("resize", updateParallax);
-    };
-  }, []);
 
   return (
     <div className="home-page amani-editorial">
