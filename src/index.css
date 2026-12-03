@@ -717,7 +717,24 @@ header.sticky nav a, header.sticky nav button {
 }
 
 
-/* Home header overlays the campaign artwork with no surface until the hero ends. */
+/* Homepage header sits directly over the hero artwork. Keep the surface fully absent
+   while the hero is behind it; retain the existing controls and wordmark styling. */
+.amani-editorial header.amani-home-header,
+.amani-editorial header.amani-home-header-over-hero {
+  position: fixed !important;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  width: 100%;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 .amani-editorial header.amani-home-header {
   position: fixed !important;
   inset: 0 0 auto 0;
