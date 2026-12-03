@@ -9,7 +9,7 @@ import { CompactWordmark } from "../art/BrandArtwork";
 export function Header() {
   const { cartCount, wishlist, setCartOpen, setSearchOpen } = useStore();
   const [scrolled, setScrolled] = useState(false);
-  const [heroVisible, setHeroVisible] = useState(location.pathname === "/");
+  const [heroVisible, setHeroVisible] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [catOpen, setCatOpen] = useState(false);
   const catRef = useRef<HTMLDivElement>(null);
