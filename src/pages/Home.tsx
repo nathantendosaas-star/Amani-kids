@@ -2,11 +2,15 @@ import React, { useMemo } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ProductGrid } from "../components/product/ProductGrid";
-import { ProductImage } from "../components/ui/ProductImage";
 import { SITE } from "../config/site";
 import { useStore } from "../context/StoreContext";
 import { AGE_GROUPS, CATEGORIES } from "../data/categories";
 import { waLink } from "../lib/whatsapp";
+
+// Use an existing Amani product photograph for the campaign-led homepage hero.
+// Keeping the image on the public GitHub raw CDN avoids introducing generated or stock imagery.
+const HERO_CAMPAIGN_IMAGE =
+  "https://raw.githubusercontent.com/nathantendosaas-star/Amani-kids/main/images/clothes/outfits-sets/beige-brown-tracksuit/SaveClip.App_480648099_17998755059733646_7043339020650921972_n.jpg";
 
 export function Home() {
   const { liveProducts } = useStore();
@@ -24,7 +28,7 @@ export function Home() {
           <h1>Little outfits.<br /><em>Big</em> little moments.</h1>
           <p>Everyday favourites, thoughtful gifts and special-occasion pieces for the little people you love.</p>
           <div className="home-hero-actions">
-            <Link to="/shop" className="btn-primary">Explore the collection <ArrowRight size={16} /></Link>
+            <Link to="/shop" className="btn-primary">Shop the collection <ArrowRight size={16} /></Link>
             <a href={waLink(`Hello ${SITE.name}! I would like to browse and order outfits.`)} target="_blank" rel="noopener noreferrer" className="text-link">Chat with us</a>
           </div>
           <div className="hero-age-links">
@@ -33,8 +37,18 @@ export function Home() {
           </div>
         </div>
         <div className="home-hero-visual">
-          <img src={SITE.storefrontSignagePhoto} alt="Amani Kids Hub boutique signage" />
-          <div className="hero-image-note"><span>01 / AMANI</span><span>Made for little beginnings</span></div>
+          <img
+            src={HERO_CAMPAIGN_IMAGE}
+            alt="Amani Kids beige and brown children's two-piece outfit"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <div className="hero-image-note"><span>AMANI / THE EVERYDAY EDIT</span><span>Made for little beginnings</span></div>
+          <div className="hero-photo-stamp" aria-hidden="true">
+            <span>Little</span>
+            <strong>looks</strong>
+            <span>big days</span>
+          </div>
         </div>
         <div className="hero-side-note" aria-hidden="true">GROW · PLAY · BLOOM</div>
       </section>
@@ -76,7 +90,7 @@ export function Home() {
 
       <section className="home-visit section-wrap">
         <div className="visit-copy"><span className="eyebrow">Come say hello</span><h2>A little shop<br />with a lot of heart.</h2><p>Find us at {SITE.shortAddress}. Come browse in person, or message us if you need a hand choosing a size or finding a gift.</p><div className="visit-links"><a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer"><MapPin size={16} /> Get directions</a><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></div></div>
-        <div className="visit-photo"><img src={SITE.storefrontSignagePhoto} alt="Inside Amani Kids Hub" /></div>
+        <div className="visit-photo"><img src={SITE.storefrontSignagePhoto} alt="Inside Amani Kids Hub" loading="lazy" /></div>
       </section>
     </div>
   );
