@@ -13,7 +13,6 @@ export function Home() {
     const featured = liveProducts.filter((p) => p.featured || p.publishedAt !== null);
     return (featured.length >= 8 ? featured : liveProducts).slice(0, 8);
   }, [liveProducts]);
-  const primaryCategories = CATEGORIES.slice(0, 4);
 
   return (
     <div className="home-page amani-editorial">
