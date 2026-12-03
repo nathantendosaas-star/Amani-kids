@@ -95,7 +95,7 @@ export function BrandLoader({ isVisible, mode, loaderKey }: BrandLoaderProps) {
             ) : (
               <motion.div
                 key={`pulse-${loaderKey}`}
-                initial={{ x: "-110%" }}
+                initial={{ x: prefersReduced ? "0%" : "-110%" }}
                 animate={prefersReduced ? { opacity: 1 } : { x: ["-110%", "310%"] }}
                 transition={
                   prefersReduced
