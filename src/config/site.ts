@@ -23,7 +23,7 @@ export const SITE = {
  * Keep empty until real product photos are uploaded to /public/images or a CDN
  * (e.g. "https://cdn.jsdelivr.net/gh/USER/REPO@main/images").
  */
-export const IMAGE_BASE_URL: string = "https://cdn.jsdelivr.net/gh/nathantendosaas-star/Amani-kids@main/images";
+export const IMAGE_BASE_URL: string = "https://cdn.jsdelivr.net/gh/nathantendosaas-star/Amani-kids@main";
 
 export function resolveImageUrl(relativePath?: string): string | null {
   if (!relativePath) return null;
