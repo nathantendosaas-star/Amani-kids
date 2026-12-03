@@ -4,7 +4,7 @@ import { AMANI_LETTERS, TentIcon } from "../art/BrandArtwork";
 
 interface BrandLoaderProps {
   isVisible: boolean;
-  mode: "initial" | "route";
+  mode: "initial" | "route" | "complete";
   loaderKey: string | number;
 }
 
@@ -15,8 +15,9 @@ interface BrandLoaderProps {
 export function BrandLoader({ isVisible, mode, loaderKey }: BrandLoaderProps) {
   const prefersReduced = useReducedMotion();
   const isInitial = mode === "initial";
+  const isFilling = isInitial || mode === "complete";
   const letterStagger = prefersReduced ? 0 : isInitial ? 0.045 : 0.025;
-  const initialBarDuration = prefersReduced ? 0.2 : 0.38;
+  const progressDuration = 0.5;
 
   return (
     <AnimatePresence>
@@ -83,12 +84,12 @@ export function BrandLoader({ isVisible, mode, loaderKey }: BrandLoaderProps) {
           </motion.p>
 
           <div className="mt-7 h-[2px] w-40 overflow-hidden bg-[var(--line)]">
-            {isInitial ? (
+            {isFilling ? (
               <motion.div
                 key={`progress-${loaderKey}`}
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: initialBarDuration, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: progressDuration, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformOrigin: "left center" }}
                 className="h-full w-full bg-[var(--burgundy)]"
               />
