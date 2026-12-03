@@ -914,3 +914,60 @@ header.sticky nav a, header.sticky nav button {
   .amani-editorial .amani-department-photo img,
   .amani-editorial .amani-department-photo-arrow { transition: none; }
 }
+
+
+/* Scroll motion pass: restrained hero depth and section reveals. */
+.amani-editorial .amani-hero-artwork {
+  overflow: hidden;
+}
+.amani-editorial .amani-hero-artwork-image {
+  --amani-parallax-y: 0px;
+  transform: translate3d(0, var(--amani-parallax-y), 0) scale(1.12);
+  transform-origin: center center;
+  will-change: transform;
+  animation: none !important;
+}
+.amani-editorial .amani-reveal-ready {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 760ms cubic-bezier(.2,.7,.2,1),
+    transform 760ms cubic-bezier(.2,.7,.2,1);
+}
+.amani-editorial .amani-reveal-ready.is-in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.amani-editorial .amani-department-card.amani-reveal-ready:nth-child(2) { transition-delay: 90ms; }
+.amani-editorial .amani-department-card.amani-reveal-ready:nth-child(3) { transition-delay: 180ms; }
+.amani-editorial .amani-department-card.amani-reveal-ready:nth-child(4) { transition-delay: 270ms; }
+.amani-editorial .amani-department-photo img {
+  transition: transform 900ms cubic-bezier(.2,.7,.2,1), filter 500ms ease;
+}
+.amani-editorial .amani-department-card:hover .amani-department-photo img {
+  transform: scale(1.07);
+}
+@media (max-width: 640px) {
+  .amani-editorial .amani-hero-artwork-image {
+    transform: translate3d(0, calc(var(--amani-parallax-y) * .55), 0) scale(1.1);
+  }
+  .amani-editorial .amani-reveal-ready {
+    transform: translate3d(0, 20px, 0);
+    transition-duration: 620ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amani-editorial .amani-hero-artwork-image {
+    transform: none !important;
+    will-change: auto;
+  }
+  .amani-editorial .amani-reveal-ready,
+  .amani-editorial .amani-reveal-ready.is-in-view {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .amani-editorial .amani-department-photo img {
+    transition: none;
+  }
+}
