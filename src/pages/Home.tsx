@@ -19,10 +19,10 @@ export function Home() {
       <div className="amani-hero-stage">
         <section className="amani-hero amani-hero-artwork" aria-label="Amani Kids — a little world for little people">
           <picture className="amani-hero-artwork-picture">
-            <source media="(max-width: 640px)" srcSet="/images/hero/amani-blocks-mobile.png" />
+            <source media="(max-width: 640px)" srcSet="https://cdn.jsdelivr.net/gh/nathantendosaas-star/Amani-kids@main/public/images/hero/amani-blocks-mobile.png" />
             <img
               className="amani-hero-artwork-image"
-              src="/images/hero/amani-wooden-block-letters.png"
+              src="https://cdn.jsdelivr.net/gh/nathantendosaas-star/Amani-kids@main/public/images/hero/amani-wooden-block-letters.png"
               alt="The word Amani formed from colourful wooden children's building blocks in a warm sculptural play world"
               fetchPriority="high"
               decoding="async"
