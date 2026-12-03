@@ -27,8 +27,7 @@ const AdminPage = lazy(() =>
   import("./pages/AdminPage").then((m) => ({ default: m.AdminPage }))
 );
 
-const MIN_ROUTE_LOADER_MS = 350;
-const REDUCED_ROUTE_LOADER_MS = 250;
+const LOADER_COMPLETION_MS = 500;
 const ROUTE_LOADER_FAILSAFE_MS = 15000;
 
 function RouteFallback() {
@@ -64,7 +63,6 @@ function StoreShell() {
 
   const hasMountedRef = useRef(false);
   const routeTransitionRef = useRef(false);
-  const transitionStartedAtRef = useRef(0);
   const initialTimerRef = useRef<number | null>(null);
   const routeHideTimerRef = useRef<number | null>(null);
   const routeFailsafeTimerRef = useRef<number | null>(null);
@@ -73,7 +71,7 @@ function StoreShell() {
   useEffect(() => {
     initialTimerRef.current = window.setTimeout(() => {
       setLoaderMode((current) => (current === "initial" ? null : current));
-    }, prefersReduced ? 300 : 420);
+    }, LOADER_COMPLETION_MS);
 
     return () => {
       if (initialTimerRef.current !== null) {
@@ -103,7 +101,6 @@ function StoreShell() {
       routeFailsafeTimerRef.current = null;
     }
 
-    transitionStartedAtRef.current = performance.now();
     routeTransitionRef.current = true;
     setRoutePending(true);
     setLoaderMode("route");
@@ -140,16 +137,13 @@ function StoreShell() {
       routeFailsafeTimerRef.current = null;
     }
 
-    const minimum = prefersReduced
-      ? REDUCED_ROUTE_LOADER_MS
-      : MIN_ROUTE_LOADER_MS;
-    const elapsed = performance.now() - transitionStartedAtRef.current;
-    const remaining = Math.max(0, minimum - elapsed);
-
+    // Switch from the indeterminate pulse to a complete 500 ms fill.
+    // The loader only exits after that final progress animation has finished.
+    setLoaderMode("complete");
     routeHideTimerRef.current = window.setTimeout(() => {
       setLoaderMode(null);
       routeHideTimerRef.current = null;
-    }, remaining);
+    }, LOADER_COMPLETION_MS);
   }, [prefersReduced]);
 
   return (
