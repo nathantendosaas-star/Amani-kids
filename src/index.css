@@ -599,3 +599,46 @@ header.sticky nav a, header.sticky nav button {
 @media (prefers-reduced-motion: reduce) {
   .amani-shop-link,.amani-underlined-link,.amani-department,.amani-age-links a svg { transition: none; }
 }
+
+
+/* Editorial catalogue pages: strong section titles, quiet controls, real product-first grid. */
+.amani-catalog-page { max-width: 1440px; padding-top: 48px; padding-bottom: 100px; }
+.amani-catalog-page h1 { font-family: var(--font-display); font-size: clamp(42px,6vw,76px); font-weight: 600; line-height: .95; letter-spacing: -.075em; }
+.amani-catalog-page .border-b { border-color: rgba(41,35,33,.18); }
+.amani-catalog-page .rounded-sm { border-radius: 0 !important; }
+.amani-catalog-page button.border { border-radius: 0; }
+.amani-catalog-page .product-grid { gap: 34px 18px; }
+.amani-catalog-page .product-grid article h3 { font-size: 13px; line-height: 1.4; }
+.amani-catalog-page .product-grid article .pt-3 { padding-top: 14px; }
+.amani-catalog-page .amani-image-placeholder { border-radius: 0 !important; }
+.amani-category-page > .grid:first-of-type { padding-bottom: 44px; }
+.amani-category-page > .grid:first-of-type h1 { font-size: clamp(48px,7vw,88px); }
+.amani-category-page > .grid:first-of-type > div:last-child { min-height: 260px; }
+.amani-category-page > .grid:first-of-type .amani-image-placeholder { min-height: 260px; }
+.amani-editorial header.sticky .max-w-7xl { max-width: 1440px; padding-inline: clamp(18px,4vw,64px); }
+.amani-editorial header.sticky .rounded-md { border-radius: 0; }
+.amani-editorial header.sticky nav > div > div { border-radius: 0; box-shadow: 0 16px 40px rgba(41,35,33,.12); }
+.amani-editorial header.sticky .fixed.inset-y-0.left-0 { border-radius: 0; }
+.amani-editorial footer .amani-footer-top { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 44px; padding-bottom: 52px; border-bottom: 1px solid rgba(255,255,255,.18); }
+.amani-editorial footer .amani-footer-brand { max-width: 340px; }
+.amani-editorial footer .amani-footer-tagline { margin-top: 23px; color: #f3c76d; font-size: 9px; font-weight: 800; letter-spacing: .17em; }
+.amani-editorial footer .amani-footer-address { margin-top: 22px; font-size: 12px; line-height: 1.8; }
+.amani-editorial footer .amani-footer-contact { display: inline-flex; gap: 12px; margin-top: 16px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.5); font-size: 11px; text-decoration: none; }
+.amani-editorial footer .amani-footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
+.amani-editorial footer .amani-footer-column h3 { margin-bottom: 8px; color: #f3c76d; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.amani-editorial footer .amani-footer-column a { font-size: 12px; text-decoration: none; }
+.amani-editorial footer .amani-footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 22px; color: rgba(255,250,245,.52); font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+@media (max-width: 800px) {
+  .amani-editorial footer .amani-footer-top { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 34px 24px; }
+  .amani-editorial footer .amani-footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .amani-catalog-page { padding: 28px 18px 76px; }
+  .amani-catalog-page h1 { font-size: 48px; }
+  .amani-catalog-page .product-grid { gap: 26px 12px; }
+  .amani-category-page > .grid:first-of-type { gap: 26px; padding-bottom: 30px; }
+  .amani-category-page > .grid:first-of-type > div:last-child,
+  .amani-category-page > .grid:first-of-type .amani-image-placeholder { min-height: 190px; }
+  .amani-editorial footer .amani-footer-top { gap: 30px 18px; }
+  .amani-editorial footer .amani-footer-bottom { flex-direction: column; gap: 9px; }
+}
