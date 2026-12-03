@@ -90,7 +90,7 @@ export function Home() {
           <p>Explore the collection by age and find something just right for the little person in your life.</p>
         </div>
         <div className="amani-age-links">
-          {AGE_GROUPS.map((age, index) => (
+          {AGE_GROUPS.map((age) => (
             <Link key={age.id} to={`/shop?age=${age.id}`}>
               <strong>{age.shortLabel}</strong>
             </Link>
