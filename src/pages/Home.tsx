@@ -33,7 +33,7 @@ export function Home() {
       </div>
 
       <section className="amani-intro" aria-label="Welcome to Amani Kids">
-        <div className="amani-section-index">02 — THE AMANI WORLD</div>
+        <div className="amani-section-index">THE AMANI WORLD</div>
         <div className="amani-intro-main">
           <h2>Little moments.<br /><span>Big memories.</span></h2>
           <div className="amani-intro-aside">
