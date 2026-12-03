@@ -17,25 +17,14 @@ export function Home() {
 
   return (
     <div className="home-page amani-editorial">
-      <section className="amani-hero" aria-labelledby="amani-hero-title">
-        <div className="amani-hero-meta">
-          <span>AMANI KIDS HUB</span>
-          <span className="amani-hero-index">01 / A LITTLE WORLD</span>
-          <span>KAMPALA · UGANDA</span>
-        </div>
-        <div className="amani-hero-copy">
-          <p className="amani-kicker"><span /> A world made for growing up</p>
-          <h1 id="amani-hero-title">A little world<br /><em>for little people.</em></h1>
-          <p className="amani-hero-description">Everyday outfits, tiny essentials and special finds for every new chapter.</p>
-          <div className="amani-hero-actions">
-            <Link to="/shop" className="amani-shop-link">Explore the collection <ArrowRight size={17} /></Link>
-            <span className="amani-hero-note">BABY TO KIDS CLOSET</span>
-          </div>
-        </div>
-        <div className="amani-hero-bottom">
-          <span>GROW / PLAY / DISCOVER</span>
-          <span className="amani-scroll-cue">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span>
-        </div>
+      <section className="amani-hero amani-hero-artwork" aria-label="Amani Kids — a little world for little people">
+        <img
+          className="amani-hero-artwork-image"
+          src="/images/hero/amani-wooden-block-letters.png"
+          alt="The word Amani formed from colourful wooden children's building blocks in a warm sculptural play world"
+          fetchPriority="high"
+          decoding="async"
+        />
       </section>
 
       <section className="amani-intro" aria-label="Welcome to Amani Kids">
