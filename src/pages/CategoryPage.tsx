@@ -64,7 +64,7 @@ export function CategoryPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12">
+    <div className="amani-catalog-page amani-category-page mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12">
       <Breadcrumbs
         items={[
           { label: "Shop", to: "/shop" },
