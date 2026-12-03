@@ -183,7 +183,7 @@ export function Header() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-y-0 left-0 w-[88vw] max-w-[400px] rounded-r-[24px] bg-[var(--ivory)] border-r border-[var(--line)] shadow-[24px_0_80px_rgba(36,32,34,.16)] flex flex-col overflow-hidden"
+              className="fixed inset-y-0 left-0 w-full max-w-[460px] rounded-none bg-[var(--ivory)] border-r border-[var(--line)] shadow-[12px_0_48px_rgba(36,32,34,.10)] flex flex-col overflow-hidden"
             >
               <div className="flex items-center justify-between px-6 h-15 border-b border-[var(--line)]">
                 <CompactWordmark />
