@@ -7,121 +7,37 @@ import { CompactWordmark } from "../art/BrandArtwork";
 
 export function Footer() {
   return (
-    <footer className="bg-[var(--blush)] border-t border-[var(--line)] pt-14 pb-24 md:pb-12 px-4 sm:px-6">
+    <footer className="amani-footer border-t pt-16 pb-24 md:pb-12 px-5 sm:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--line)]">
-          {/* Brand Summary */}
-          <div className="md:col-span-5 space-y-4">
-            <Link to="/" className="inline-block">
-              <CompactWordmark />
-            </Link>
-            <p className="text-xs uppercase tracking-[0.16em] text-[var(--ink-soft)]">
-              {SITE.tagline}
-            </p>
-            <p className="text-sm leading-relaxed text-[var(--ink-soft)] max-w-sm">
-              {SITE.address}. Phone:{" "}
-              <a href={`tel:${SITE.phoneTel}`} className="text-[var(--ink)] font-medium hover:underline tabular-nums">
-                {SITE.phoneDisplay}
-              </a>
-              .
-            </p>
-            <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[var(--ink)] pt-1">
-              <a
-                href={waLink(`Hello ${SITE.name}! I have a question about an outfit.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--burgundy)] hover:underline"
-              >
-                WhatsApp
-              </a>
-              <span className="text-[var(--line-strong)]" aria-hidden="true">/</span>
-              <a
-                href={SITE.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline"
-              >
-                Instagram ({SITE.instagramHandle})
-              </a>
-              <span className="text-[var(--line-strong)]" aria-hidden="true">/</span>
-              <a
-                href={SITE.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline"
-              >
-                TikTok ({SITE.tiktokHandle})
-              </a>
-            </div>
+        <div className="amani-footer-top">
+          <div className="amani-footer-brand">
+            <Link to="/" className="inline-block"><CompactWordmark /></Link>
+            <p className="amani-footer-tagline">A LITTLE WORLD FOR LITTLE PEOPLE.</p>
+            <p className="amani-footer-address">{SITE.address}<br /><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></p>
+            <a className="amani-footer-contact" href={waLink(`Hello ${SITE.name}! I have a question about an outfit.`)} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp <span>↗</span></a>
           </div>
-
-          {/* Departments */}
-          <div className="md:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)] mb-4">
-              Shop
-            </h3>
-            <ul className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm">
-              <li>
-                <Link to="/shop" className="text-[var(--ink)] hover:text-[var(--burgundy)]">
-                  All Products
-                </Link>
-              </li>
-              {CATEGORIES.map((cat) => (
-                <li key={cat.slug}>
-                  <Link
-                    to={`/category/${cat.slug}`}
-                    className="text-[var(--ink)] hover:text-[var(--burgundy)]"
-                  >
-                    {cat.shortName}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="amani-footer-column">
+            <h3>EXPLORE</h3>
+            <Link to="/shop">All pieces</Link>
+            <Link to="/coming-soon">Coming soon</Link>
+            <Link to="/about">Our story</Link>
+            <Link to="/contact">Visit & contact</Link>
           </div>
-
-          {/* Boutique */}
-          <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)] mb-4">
-              Boutique
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link to="/coming-soon" className="text-[var(--ink)] hover:text-[var(--burgundy)]">
-                  Coming Soon
-                </Link>
-              </li>
-              <li>
-                <Link to="/wishlist" className="text-[var(--ink)] hover:text-[var(--burgundy)]">
-                  Wishlist
-                </Link>
-              </li>
-              <li>
-                <Link to="/orders" className="text-[var(--ink)] hover:text-[var(--burgundy)]">
-                  Orders (Demo)
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="text-[var(--ink)] hover:text-[var(--burgundy)]">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-[var(--ink)] hover:text-[var(--burgundy)]">
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin" className="text-[var(--burgundy)] font-medium hover:underline">
-                  Admin Demo
-                </Link>
-              </li>
-            </ul>
+          <div className="amani-footer-column">
+            <h3>DEPARTMENTS</h3>
+            {CATEGORIES.slice(0, 6).map((cat) => <Link key={cat.slug} to={`/category/${cat.slug}`}>{cat.shortName}</Link>)}
+          </div>
+          <div className="amani-footer-column">
+            <h3>FOLLOW ALONG</h3>
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href={SITE.tiktok} target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">Find the store ↗</a>
           </div>
         </div>
-
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--ink-soft)]">
-          <p>© {new Date().getFullYear()} {SITE.name}</p>
-          <p>Interactive Storefront Preview · Demo pricing &amp; simulated orders</p>
+        <div className="amani-footer-bottom">
+          <span>© {new Date().getFullYear()} {SITE.name}</span>
+          <span>MADE FOR THE LITTLE THINGS.</span>
+          <span>KAMPALA, UGANDA</span>
         </div>
       </div>
     </footer>
