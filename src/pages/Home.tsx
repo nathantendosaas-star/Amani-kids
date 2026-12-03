@@ -2,7 +2,6 @@ import React, { useMemo } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ProductGrid } from "../components/product/ProductGrid";
-import { ProductImage } from "../components/ui/ProductImage";
 import { SITE } from "../config/site";
 import { useStore } from "../context/StoreContext";
 import { AGE_GROUPS, CATEGORIES } from "../data/categories";
@@ -14,69 +13,118 @@ export function Home() {
     const featured = liveProducts.filter((p) => p.featured || p.publishedAt !== null);
     return (featured.length >= 8 ? featured : liveProducts).slice(0, 8);
   }, [liveProducts]);
-  const primaryCategories = CATEGORIES.slice(0, 4);
 
   return (
-    <div className="home-page">
-      <section className="home-hero">
-        <div className="home-hero-copy">
-          <span className="eyebrow"><span className="eyebrow-dot" /> Baby to kids closet · Kampala</span>
-          <h1>Little outfits.<br /><em>Big</em> little moments.</h1>
-          <p>Everyday favourites, thoughtful gifts and special-occasion pieces for the little people you love.</p>
-          <div className="home-hero-actions">
-            <Link to="/shop" className="btn-primary">Explore the collection <ArrowRight size={16} /></Link>
-            <a href={waLink(`Hello ${SITE.name}! I would like to browse and order outfits.`)} target="_blank" rel="noopener noreferrer" className="text-link">Chat with us</a>
-          </div>
-          <div className="hero-age-links">
-            <span>Shop by age</span>
-            {AGE_GROUPS.map((age) => <Link key={age.id} to={`/shop?age=${age.id}`}>{age.shortLabel}</Link>)}
+    <div className="home-page amani-editorial">
+      <div className="amani-hero-stage">
+        <section className="amani-hero amani-hero-artwork" aria-label="Amani Kids — a little world for little people">
+          <picture className="amani-hero-artwork-picture">
+            <source media="(max-width: 640px)" srcSet="/images/hero/amani-blocks-mobile.png" />
+            <img
+              className="amani-hero-artwork-image"
+              src="/images/hero/amani-wooden-block-letters.png"
+              alt="The word Amani formed from colourful wooden children's building blocks in a warm sculptural play world"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          <span className="amani-hero-scroll-label">A LITTLE WORLD FOR LITTLE PEOPLE <span aria-hidden="true">↓</span></span>
+        </section>
+      </div>
+
+      <section className="amani-intro" aria-label="Welcome to Amani Kids">
+        <div className="amani-section-index">02 — THE AMANI WORLD</div>
+        <div className="amani-intro-main">
+          <h2>Little moments.<br /><span>Big memories.</span></h2>
+          <div className="amani-intro-aside">
+            <p>From first days to first adventures, find pieces chosen for comfort, colour and the joy of being little.</p>
+            <Link to="/shop" className="amani-underlined-link">Discover Amani <ArrowRight size={15} /></Link>
           </div>
         </div>
-        <div className="home-hero-visual">
-          <img src={SITE.storefrontSignagePhoto} alt="Amani Kids Hub boutique signage" />
-          <div className="hero-image-note"><span>01 / AMANI</span><span>Made for little beginnings</span></div>
-        </div>
-        <div className="hero-side-note" aria-hidden="true">GROW · PLAY · BLOOM</div>
+        <div className="amani-colour-rule" aria-hidden="true"><i /><i /><i /><i /><i /></div>
       </section>
 
-      <section className="home-categories section-wrap">
-        <div className="section-heading">
-          <div><span className="eyebrow">Find their next favourite</span><h2>Made for every little stage.</h2></div>
-          <Link to="/shop" className="text-link">Shop everything <ArrowRight size={15} /></Link>
+      <section className="amani-departments" aria-labelledby="amani-departments-title">
+        <div className="amani-section-heading">
+          <div>
+            <span className="amani-kicker"><span /> FIND THEIR NEXT FAVOURITE</span>
+            <h2 id="amani-departments-title">A place for every<br /><em>little stage.</em></h2>
+          </div>
+          <Link to="/shop" className="amani-underlined-link">Shop all departments <ArrowRight size={15} /></Link>
         </div>
-        <div className="category-editorial-grid">
-          {primaryCategories.map((cat, index) => (
-            <Link key={cat.slug} to={`/category/${cat.slug}`} className={`category-editorial category-tone-${index + 1}`}>
-              <span className="category-number">0{index + 1}</span>
-              <span className="category-mark" aria-hidden="true">{["A", "B", "C", "D"][index]}</span>
-              <span className="category-title">{cat.name}</span>
-              <span className="category-arrow"><ArrowRight size={17} /></span>
+        <div className="amani-department-gallery">
+          {[
+            { slug: "sets", name: "Outfits & Sets", label: "THE EVERYDAY EDIT", image: "images/clothes/outfits-sets/beige-brown-tracksuit/SaveClip.App_480648099_17998755059733646_7043339020650921972_n.jpg", alt: "Children's coordinated outfit from the Amani collection" },
+            { slug: "rompers", name: "Baby Rompers", label: "LITTLE BEGINNINGS", image: "images/clothes/baby-rompers/pink-baby-outfit/SaveClip.App_485852303_18003282251733646_4813653378017709392_n.jpg", alt: "Baby romper from the Amani collection" },
+            { slug: "sweaters", name: "Sweaters & Cardigans", label: "SOFT LAYERS", image: "images/clothes/sweaters-cardigans/cream-brown-striped-cardigan/SaveClip.App_475104512_17996213198733646_321152189708242552_n.jpg", alt: "Striped children's cardigan from the Amani collection" },
+            { slug: "bags", name: "Backpacks & Bags", label: "READY FOR ADVENTURE", image: "images/backpacks/SaveClip.App_475531953_17996813192733646_6896767338634237291_n.jpg", alt: "Children's backpack from the Amani collection" },
+          ].map((item, index) => (
+            <Link key={item.slug} to={`/category/${item.slug}`} className={`amani-department-card amani-department-card-${index + 1}`}>
+              <div className="amani-department-photo">
+                <img
+                  src={`https://cdn.jsdelivr.net/gh/nathantendosaas-star/Amani-kids@main/${item.image}`}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="amani-department-photo-index">0{index + 1}</span>
+                <span className="amani-department-photo-arrow"><ArrowRight size={18} /></span>
+              </div>
+              <span className="amani-department-card-label">{item.label}</span>
+              <span className="amani-department-card-title">{item.name}</span>
             </Link>
           ))}
         </div>
-        <div className="category-more">Also explore {CATEGORIES.slice(4).map((cat, i) => <React.Fragment key={cat.slug}><Link to={`/category/${cat.slug}`}>{cat.name}</Link>{i < CATEGORIES.slice(4).length - 1 ? <span>·</span> : null}</React.Fragment>)}</div>
+        <div className="amani-more-categories">
+          <span>MORE TO DISCOVER</span>
+          {CATEGORIES.slice(4).map((cat) => <Link key={cat.slug} to={`/category/${cat.slug}`}>{cat.shortName}</Link>)}
+        </div>
       </section>
 
-      <section className="home-featured section-wrap">
-        <div className="section-heading">
-          <div><span className="eyebrow">A little something special</span><h2>Picked for your little ones.</h2></div>
-          <Link to="/shop" className="text-link">View all {liveProducts.length} pieces <ArrowRight size={15} /></Link>
+      <section className="amani-age-story">
+        <div className="amani-age-story-top">
+          <span>03 — GROWING WITH THEM</span>
+          <span>FROM THE VERY FIRST DAYS</span>
+        </div>
+        <div className="amani-age-story-copy">
+          <p className="amani-kicker"><span /> THE RIGHT FIT FOR EVERY CHAPTER</p>
+          <h2>Small beginnings.<br /><em>Endless possibilities.</em></h2>
+          <p>Explore the collection by age and find something just right for the little person in your life.</p>
+        </div>
+        <div className="amani-age-links">
+          {AGE_GROUPS.map((age, index) => (
+            <Link key={age.id} to={`/shop?age=${age.id}`}>
+              <span>0{index + 1}</span><strong>{age.shortLabel}</strong><ArrowRight size={16} />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="amani-featured" aria-labelledby="amani-featured-title">
+        <div className="amani-featured-heading">
+          <div>
+            <span className="amani-kicker"><span /> THE CURRENT EDIT</span>
+            <h2 id="amani-featured-title">Picked for <em>them.</em></h2>
+          </div>
+          <Link to="/shop" className="amani-underlined-link">View all {liveProducts.length} pieces <ArrowRight size={15} /></Link>
         </div>
         <ProductGrid products={featuredProducts} />
       </section>
 
-      <section className="home-age-band">
-        <div className="age-band-inner">
-          <span className="eyebrow">From tiny toes to big-kid adventures</span>
-          <h2>Growing up looks good<br />on them.</h2>
-          <p>Browse by age to find the right fit for every new chapter.</p>
-          <div className="age-band-links">{AGE_GROUPS.map((age) => <Link key={age.id} to={`/shop?age=${age.id}`}>{age.label}<ArrowRight size={14} /></Link>)}</div>
+      <section className="amani-visit">
+        <div className="amani-visit-copy">
+          <span className="amani-kicker"><span /> COME SAY HELLO</span>
+          <h2>Find us in<br /><em>your little world.</em></h2>
+          <p>Come browse the collection in person at {SITE.shortAddress}, or message us if you need a hand choosing a size or finding a gift.</p>
+          <div className="amani-visit-actions">
+            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">Get directions <MapPin size={15} /></a>
+            <a href={waLink(`Hello ${SITE.name}! I would like to browse and order outfits.`)} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <ArrowRight size={15} /></a>
+          </div>
         </div>
-      </section>
-
-      <section className="home-visit section-wrap">
-        <div className="visit-copy"><span className="eyebrow">Come say hello</span><h2>A little shop<br />with a lot of heart.</h2><p>Find us at {SITE.shortAddress}. Come browse in person, or message us if you need a hand choosing a size or finding a gift.</p><div className="visit-links"><a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer"><MapPin size={16} /> Get directions</a><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></div></div>
-        <div className="visit-photo"><img src={SITE.storefrontSignagePhoto} alt="Inside Amani Kids Hub" /></div>
+        <div className="amani-visit-image">
+          <img src={SITE.storefrontSignagePhoto} alt="Amani Kids Hub storefront signage" loading="lazy" />
+          <span>NSA MALL · SHOP A13 · KAMPALA</span>
+        </div>
       </section>
     </div>
   );

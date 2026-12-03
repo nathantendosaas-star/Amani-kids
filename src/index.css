@@ -221,3 +221,679 @@ header.sticky nav a, header.sticky nav button {
   html { scroll-behavior: auto; }
   .home-hero-visual img, .visit-photo img { transition: none; }
 }
+
+
+/* Campaign-led hero refinement: keep the brand palette, bring real product photography forward,
+   and keep the first screen compact enough that shopping starts immediately. */
+.home-hero {
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  min-height: clamp(500px, 43vw, 590px);
+  background: #fbf6ef;
+}
+.home-hero-copy {
+  width: min(640px, 100%);
+  padding: clamp(48px, 6vw, 78px) clamp(28px, 5.4vw, 88px) clamp(42px, 5vw, 68px) max(28px, calc((100vw - 1240px) / 2));
+}
+.home-hero h1 {
+  margin: 20px 0 18px;
+  font-size: clamp(48px, 5.4vw, 74px);
+  line-height: .98;
+}
+.home-hero-copy > p {
+  max-width: 390px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+.home-hero-actions { margin-top: 26px; gap: 22px; }
+.hero-age-links { margin-top: 38px; padding-top: 16px; gap: 12px 15px; }
+.home-hero-visual {
+  min-height: clamp(500px, 43vw, 590px);
+  background: #e8ded1;
+}
+.home-hero-visual img {
+  object-position: center 38%;
+  transition: transform 850ms var(--motion-ease);
+}
+.home-hero-visual:after {
+  inset: 62% 0 0;
+  background: linear-gradient(transparent, rgba(24, 17, 18, .42));
+}
+.hero-image-note {
+  left: 26px;
+  right: 26px;
+  bottom: 22px;
+  font-size: 9px;
+  letter-spacing: .12em;
+}
+.hero-photo-stamp {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  right: 22px;
+  width: 94px;
+  height: 94px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--burgundy);
+  box-shadow: 0 10px 30px rgba(36, 32, 34, .12);
+  line-height: 1.05;
+  transform: rotate(7deg);
+}
+.hero-photo-stamp span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.hero-photo-stamp strong {
+  font-family: var(--font-display);
+  font-size: 23px;
+  letter-spacing: -.08em;
+}
+@media (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+    min-height: 500px;
+  }
+  .home-hero-copy { padding: 54px 26px 48px 32px; }
+  .home-hero h1 { font-size: clamp(46px, 6.2vw, 62px); }
+  .home-hero-visual { min-height: 500px; }
+}
+@media (max-width: 640px) {
+  .home-hero { display: flex; flex-direction: column; min-height: 0; }
+  .home-hero-copy { width: auto; padding: 48px 22px 30px; }
+  .home-hero h1 { margin-top: 17px; font-size: clamp(48px, 13vw, 66px); }
+  .home-hero-copy > p { font-size: 14px; }
+  .home-hero-actions { gap: 17px; margin-top: 22px; }
+  .hero-age-links { margin-top: 28px; gap: 11px 14px; }
+  .home-hero-visual { min-height: 0; height: clamp(330px, 92vw, 430px); }
+  .hero-photo-stamp { top: 15px; right: 15px; width: 78px; height: 78px; }
+  .hero-photo-stamp strong { font-size: 19px; }
+  .hero-image-note { left: 17px; right: 17px; bottom: 17px; font-size: 8px; }
+  .hero-side-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-visual img { transition: none; }
+}
+
+
+/* AMANI CAMPAIGN SYSTEM — an editorial, campaign-led storefront inspired by the
+   immersive pacing of fashion labels. Keep Amani's own palette, content and products. */
+:root {
+  --amani-paper: #f6f0e7;
+  --amani-sand: #e9ddcd;
+  --amani-ink: #292321;
+  --amani-muted: #82766e;
+  --amani-rule: rgba(41,35,33,.18);
+}
+.amani-editorial { background: var(--ivory); color: var(--amani-ink); }
+.amani-hero {
+  position: relative;
+  display: flex;
+  min-height: min(850px, calc(100svh - 76px));
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 26px clamp(22px, 5.2vw, 82px) 25px;
+  background: var(--amani-sand);
+  color: var(--amani-ink);
+}
+.amani-hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 76% 28%, rgba(255,255,255,.28), transparent 44%);
+}
+.amani-hero-meta,.amani-hero-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  color: rgba(41,35,33,.65);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+.amani-hero-index { color: var(--burgundy); }
+.amani-hero-copy {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1000px);
+  margin: auto 0;
+  padding-block: 70px 84px;
+}
+.amani-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--burgundy);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .17em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.amani-kicker > span { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-mustard); }
+.amani-hero h1 {
+  margin: 27px 0 22px;
+  max-width: 1000px;
+  font-family: var(--font-display);
+  font-size: clamp(66px, 10.6vw, 154px);
+  font-weight: 600;
+  line-height: .86;
+  letter-spacing: -.085em;
+}
+.amani-hero h1 em,.amani-intro h2 span,.amani-section-heading h2 em,.amani-age-story h2 em,.amani-featured-heading h2 em,.amani-visit h2 em {
+  color: var(--burgundy);
+  font-style: normal;
+}
+.amani-hero-description {
+  max-width: 390px;
+  color: rgba(41,35,33,.72);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.amani-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 30px; margin-top: 32px; }
+.amani-shop-link,.amani-visit-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 0 9px;
+  border-bottom: 1px solid var(--amani-ink);
+  color: var(--amani-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 260ms var(--motion-ease), color 260ms var(--motion-ease);
+}
+.amani-shop-link:hover,.amani-visit-actions a:hover { gap: 25px; color: var(--burgundy); border-color: var(--burgundy); }
+.amani-hero-note { color: rgba(41,35,33,.55); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+.amani-scroll-cue { display: inline-flex; align-items: center; gap: 10px; }
+.amani-scroll-cue span { color: var(--burgundy); font-size: 17px; }
+.amani-intro {
+  padding: clamp(65px, 9vw, 130px) clamp(22px, 8vw, 128px) 52px;
+  background: var(--ivory);
+}
+.amani-section-index,.amani-age-story-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--amani-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+.amani-intro-main {
+  display: grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(220px,.7fr);
+  align-items: end;
+  gap: 8vw;
+  margin-top: 54px;
+}
+.amani-intro h2,.amani-section-heading h2,.amani-age-story h2,.amani-featured-heading h2,.amani-visit h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6.7vw, 94px);
+  font-weight: 600;
+  line-height: .94;
+  letter-spacing: -.075em;
+}
+.amani-intro-aside { max-width: 330px; padding-bottom: 8px; }
+.amani-intro-aside p,.amani-visit-copy > p {
+  color: var(--amani-muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.amani-underlined-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--amani-ink);
+  color: var(--amani-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 220ms var(--motion-ease), color 220ms var(--motion-ease);
+}
+.amani-underlined-link:hover { gap: 19px; color: var(--burgundy); border-color: var(--burgundy); }
+.amani-colour-rule { display: grid; grid-template-columns: repeat(5,1fr); height: 5px; margin-top: 72px; overflow: hidden; }
+.amani-colour-rule i:nth-child(1) { background: var(--brand-red); }
+.amani-colour-rule i:nth-child(2) { background: var(--brand-mustard); }
+.amani-colour-rule i:nth-child(3) { background: var(--brand-blue); }
+.amani-colour-rule i:nth-child(4) { background: var(--brand-green); }
+.amani-colour-rule i:nth-child(5) { background: var(--brand-pink); }
+.amani-departments { padding: clamp(65px, 8vw, 112px) clamp(22px, 8vw, 128px); background: #f2ece3; }
+.amani-section-heading,.amani-featured-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 44px;
+}
+.amani-section-heading h2,.amani-featured-heading h2 { margin-top: 20px; font-size: clamp(48px, 7vw, 96px); }
+.amani-department-list { border-top: 1px solid var(--amani-rule); }
+.amani-department {
+  display: grid;
+  grid-template-columns: 70px 1fr 42px;
+  align-items: center;
+  min-height: 105px;
+  gap: 20px;
+  border-bottom: 1px solid var(--amani-rule);
+  color: var(--amani-ink);
+  text-decoration: none;
+  transition: padding 300ms var(--motion-ease), color 220ms var(--motion-ease);
+}
+.amani-department:hover { padding-inline: 14px; color: var(--burgundy); }
+.amani-department-no { color: var(--amani-muted); font-size: 10px; letter-spacing: .13em; }
+.amani-department-name { font-family: var(--font-display); font-size: clamp(27px, 4vw, 49px); font-weight: 600; letter-spacing: -.06em; }
+.amani-department-arrow { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--amani-rule); border-radius: 50%; }
+.amani-more-categories { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 27px; }
+.amani-more-categories span { width: 100%; color: var(--amani-muted); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+.amani-more-categories a { color: var(--amani-ink); font-size: 12px; text-decoration: none; }
+.amani-more-categories a:hover { color: var(--burgundy); }
+.amani-age-story {
+  padding: 30px clamp(22px, 8vw, 128px) clamp(65px, 8vw, 105px);
+  background: var(--burgundy);
+  color: #fffaf5;
+}
+.amani-age-story-top { padding-bottom: 70px; color: rgba(255,250,245,.68); }
+.amani-age-story .amani-kicker { color: #f7dce4; }
+.amani-age-story h2 { margin-top: 23px; font-size: clamp(48px, 7.5vw, 104px); }
+.amani-age-story h2 em { color: #f3c76d; }
+.amani-age-story-copy > p:last-child { max-width: 400px; margin-top: 20px; color: rgba(255,250,245,.76); font-size: 14px; line-height: 1.8; }
+.amani-age-links { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); margin-top: 65px; border-top: 1px solid rgba(255,255,255,.3); }
+.amani-age-links a { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 18px 16px 0 0; margin-right: 16px; border-right: 1px solid rgba(255,255,255,.2); color: #fff; text-decoration: none; }
+.amani-age-links a span { grid-column: 1 / -1; color: rgba(255,255,255,.55); font-size: 9px; letter-spacing: .13em; }
+.amani-age-links a strong { font-size: 12px; font-weight: 600; }
+.amani-age-links a svg { transition: transform 220ms var(--motion-ease); }
+.amani-age-links a:hover { color: #f3c76d; }
+.amani-age-links a:hover svg { transform: translateX(4px); }
+.amani-featured { padding: clamp(70px, 9vw, 125px) clamp(22px, 8vw, 128px); }
+.amani-featured .product-grid { gap: 30px 18px; }
+.amani-featured-heading { margin-bottom: 42px; }
+.amani-featured-heading h2 { font-size: clamp(48px, 6.8vw, 88px); }
+.amani-visit {
+  display: grid;
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  gap: 8vw;
+  align-items: center;
+  padding: clamp(65px, 8vw, 112px) clamp(22px, 8vw, 128px);
+  background: #eee4d8;
+}
+.amani-visit h2 { margin-top: 22px; font-size: clamp(48px, 6.6vw, 88px); }
+.amani-visit-copy > p { max-width: 410px; margin-top: 24px; }
+.amani-visit-actions { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; }
+.amani-visit-actions a { gap: 9px; font-size: 11px; }
+.amani-visit-image { position: relative; min-height: 390px; overflow: hidden; background: #e3d7ca; }
+.amani-visit-image img { width: 100%; height: 100%; min-height: 390px; object-fit: cover; }
+.amani-visit-image > span { position: absolute; left: 18px; bottom: 17px; color: white; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-shadow: 0 1px 8px rgba(0,0,0,.3); }
+.amani-editorial .product-grid article { min-width: 0; }
+.amani-editorial .product-grid article > a { border-radius: 0; }
+.amani-editorial .product-grid article h3 { font-size: 13px; letter-spacing: -.02em; }
+.amani-editorial .product-grid article .pt-3 { padding-top: 13px; }
+.amani-editorial header.sticky { background: rgba(255,253,248,.94); border-color: rgba(41,35,33,.12); }
+.amani-editorial header.sticky .max-w-7xl { min-height: 76px; }
+.amani-editorial header.sticky nav { gap: 36px; }
+.amani-editorial header.sticky nav a,.amani-editorial header.sticky nav button { font-size: 11px; text-transform: uppercase; letter-spacing: .09em; }
+.amani-editorial header.sticky .amani-wordmark-name { font-size: 27px; }
+.amani-editorial header.sticky .amani-wordmark-sub { font-size: 10px; }
+.amani-editorial .btn-primary,.amani-editorial .btn-secondary { border-radius: 0; }
+.amani-editorial footer { background: #282220; color: #fffaf5; border-color: #51433c; }
+.amani-editorial footer p,.amani-editorial footer h3,.amani-editorial footer a { color: rgba(255,250,245,.78); }
+.amani-editorial footer a:hover { color: #f3c76d; }
+.amani-editorial footer .amani-wordmark-sub { color: #fffaf5; }
+.amani-editorial footer .border-b { border-color: rgba(255,255,255,.18); }
+.amani-editorial footer .text-\[var\(--line-strong\)\] { color: rgba(255,255,255,.28); }
+.amani-editorial .product-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+@media (max-width: 900px) {
+  .amani-intro-main { grid-template-columns: 1fr; gap: 26px; }
+  .amani-intro-aside { max-width: 440px; }
+  .amani-departments,.amani-featured { padding-inline: 28px; }
+  .amani-age-links { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 18px; }
+  .amani-age-links a:nth-child(3) { border-right: 0; }
+  .amani-visit { gap: 38px; padding-inline: 28px; }
+}
+@media (max-width: 640px) {
+  .amani-hero { min-height: min(760px, calc(100svh - 66px)); padding: 18px 19px 18px; }
+  .amani-hero-meta { font-size: 8px; letter-spacing: .11em; }
+  .amani-hero-meta > span:last-child { display: none; }
+  .amani-hero-copy { padding-block: 72px 82px; }
+  .amani-hero h1 { margin: 22px 0 18px; font-size: clamp(57px, 14.5vw, 88px); }
+  .amani-hero-description { max-width: 300px; font-size: 13px; }
+  .amani-hero-actions { gap: 18px; margin-top: 27px; }
+  .amani-hero-note { font-size: 8px; }
+  .amani-hero-bottom { font-size: 8px; letter-spacing: .1em; }
+  .amani-intro { padding: 62px 22px 38px; }
+  .amani-section-index,.amani-age-story-top { font-size: 8px; }
+  .amani-intro-main { margin-top: 38px; }
+  .amani-intro h2 { font-size: clamp(48px, 13vw, 72px); }
+  .amani-colour-rule { margin-top: 44px; }
+  .amani-departments { padding: 64px 22px 58px; }
+  .amani-section-heading,.amani-featured-heading { align-items: flex-start; flex-direction: column; gap: 22px; margin-bottom: 32px; }
+  .amani-section-heading h2,.amani-featured-heading h2 { margin-top: 16px; font-size: clamp(48px, 13vw, 70px); }
+  .amani-department { grid-template-columns: 34px 1fr 34px; min-height: 84px; gap: 10px; }
+  .amani-department-name { font-size: clamp(25px, 7vw, 36px); }
+  .amani-department-arrow { width: 32px; height: 32px; }
+  .amani-more-categories { gap: 12px 18px; }
+  .amani-age-story { padding: 24px 22px 58px; }
+  .amani-age-story-top { padding-bottom: 54px; }
+  .amani-age-story h2 { font-size: clamp(48px, 12.5vw, 68px); }
+  .amani-age-links { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 40px; gap: 0 14px; }
+  .amani-age-links a { margin: 0; padding: 14px 4px 14px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.2); }
+  .amani-featured { padding: 65px 18px 70px; }
+  .amani-featured .product-grid { gap: 26px 12px; }
+  .amani-editorial .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .amani-visit { grid-template-columns: 1fr; gap: 30px; padding: 62px 22px 70px; }
+  .amani-visit h2 { font-size: clamp(49px, 13vw, 70px); }
+  .amani-visit-image,.amani-visit-image img { min-height: 290px; }
+  .amani-editorial header.sticky .max-w-7xl { min-height: 66px; }
+  .amani-editorial header.sticky nav { gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amani-shop-link,.amani-underlined-link,.amani-department,.amani-age-links a svg { transition: none; }
+}
+
+
+/* Editorial catalogue pages: strong section titles, quiet controls, real product-first grid. */
+.amani-catalog-page { max-width: 1440px; padding-top: 48px; padding-bottom: 100px; }
+.amani-catalog-page h1 { font-family: var(--font-display); font-size: clamp(42px,6vw,76px); font-weight: 600; line-height: .95; letter-spacing: -.075em; }
+.amani-catalog-page .border-b { border-color: rgba(41,35,33,.18); }
+.amani-catalog-page .rounded-sm { border-radius: 0 !important; }
+.amani-catalog-page button.border { border-radius: 0; }
+.amani-catalog-page .product-grid { gap: 34px 18px; }
+.amani-catalog-page .product-grid article h3 { font-size: 13px; line-height: 1.4; }
+.amani-catalog-page .product-grid article .pt-3 { padding-top: 14px; }
+.amani-catalog-page .amani-image-placeholder { border-radius: 0 !important; }
+.amani-category-page > .grid:first-of-type { padding-bottom: 44px; }
+.amani-category-page > .grid:first-of-type h1 { font-size: clamp(48px,7vw,88px); }
+.amani-category-page > .grid:first-of-type > div:last-child { min-height: 260px; }
+.amani-category-page > .grid:first-of-type .amani-image-placeholder { min-height: 260px; }
+.amani-editorial header.sticky .max-w-7xl { max-width: 1440px; padding-inline: clamp(18px,4vw,64px); }
+.amani-editorial header.sticky .rounded-md { border-radius: 0; }
+.amani-editorial header.sticky nav > div > div { border-radius: 0; box-shadow: 0 16px 40px rgba(41,35,33,.12); }
+.amani-editorial header.sticky .fixed.inset-y-0.left-0 { border-radius: 0; }
+.amani-editorial footer .amani-footer-top { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 44px; padding-bottom: 52px; border-bottom: 1px solid rgba(255,255,255,.18); }
+.amani-editorial footer .amani-footer-brand { max-width: 340px; }
+.amani-editorial footer .amani-footer-tagline { margin-top: 23px; color: #f3c76d; font-size: 9px; font-weight: 800; letter-spacing: .17em; }
+.amani-editorial footer .amani-footer-address { margin-top: 22px; font-size: 12px; line-height: 1.8; }
+.amani-editorial footer .amani-footer-contact { display: inline-flex; gap: 12px; margin-top: 16px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.5); font-size: 11px; text-decoration: none; }
+.amani-editorial footer .amani-footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
+.amani-editorial footer .amani-footer-column h3 { margin-bottom: 8px; color: #f3c76d; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.amani-editorial footer .amani-footer-column a { font-size: 12px; text-decoration: none; }
+.amani-editorial footer .amani-footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 22px; color: rgba(255,250,245,.52); font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+@media (max-width: 800px) {
+  .amani-editorial footer .amani-footer-top { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 34px 24px; }
+  .amani-editorial footer .amani-footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .amani-catalog-page { padding: 28px 18px 76px; }
+  .amani-catalog-page h1 { font-size: 48px; }
+  .amani-catalog-page .product-grid { gap: 26px 12px; }
+  .amani-category-page > .grid:first-of-type { gap: 26px; padding-bottom: 30px; }
+  .amani-category-page > .grid:first-of-type > div:last-child,
+  .amani-category-page > .grid:first-of-type .amani-image-placeholder { min-height: 190px; }
+  .amani-editorial footer .amani-footer-top { gap: 30px 18px; }
+  .amani-editorial footer .amani-footer-bottom { flex-direction: column; gap: 9px; }
+}
+
+/* Full-viewport Amani campaign hero. The artwork is landscape (16:9):
+   desktop fills the canvas; mobile preserves every letter with contain. */
+.amani-editorial .amani-hero-artwork {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #e9ddcd;
+}
+.amani-hero-artwork-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+.amani-editorial header.amani-home-header {
+  position: absolute !important;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  width: 100%;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.amani-editorial header.amani-home-header .max-w-7xl {
+  min-height: 78px;
+}
+.amani-editorial header.amani-home-header nav a,
+.amani-editorial header.amani-home-header nav button,
+.amani-editorial header.amani-home-header > div > div button,
+.amani-editorial header.amani-home-header > div > div > button {
+  color: #292321;
+}
+.amani-editorial header.amani-home-header nav a:hover,
+.amani-editorial header.amani-home-header nav button:hover,
+.amani-editorial header.amani-home-header > div > div button:hover {
+  color: var(--burgundy);
+}
+.amani-editorial header.amani-home-header .amani-wordmark-sub,
+.amani-editorial header.amani-home-header .amani-wordmark-name {
+  color: #292321;
+}
+@media (max-width: 640px) {
+  .amani-editorial .amani-hero-artwork {
+    height: 100svh;
+    min-height: 100svh;
+    background: #e9ddcd;
+  }
+  .amani-hero-artwork-image {
+    object-fit: contain;
+    object-position: center center;
+    padding-top: 64px;
+    padding-bottom: 18px;
+  }
+  .amani-editorial header.amani-home-header .max-w-7xl {
+    min-height: 66px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amani-hero-artwork-image { transition: none; }
+}
+
+
+/* Home header overlays the campaign artwork with no surface until the hero ends. */
+.amani-editorial header.amani-home-header {
+  position: fixed !important;
+  inset: 0 0 auto 0;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: background-color 320ms ease, backdrop-filter 320ms ease, box-shadow 320ms ease;
+}
+.amani-editorial header.amani-home-header-scrolled {
+  background: rgba(255,253,248,.82) !important;
+  background-color: rgba(255,253,248,.82) !important;
+  border-bottom: 1px solid rgba(41,35,33,.10) !important;
+  box-shadow: 0 8px 28px rgba(41,35,33,.07) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+}
+.amani-editorial .amani-hero-artwork { height: 100svh; min-height: 100svh; }
+.amani-hero-artwork-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.amani-hero-artwork-image {
+  padding: 0 !important;
+  object-fit: cover;
+  object-position: center center;
+}
+@media (max-width: 640px) {
+  .amani-editorial header.amani-home-header .max-w-7xl { min-height: 66px; }
+  .amani-hero-artwork-image { object-fit: cover; object-position: center center; }
+}
+
+
+/* Amani scroll-cover campaign: the hero stays pinned briefly, then the next
+   editorial chapter rises over it like a paper layer. */
+.amani-editorial .amani-hero-stage {
+  position: relative;
+  height: 140svh;
+  isolation: isolate;
+}
+.amani-editorial .amani-hero-stage .amani-hero-artwork {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 100svh;
+  z-index: 0;
+}
+.amani-editorial .amani-hero-stage + .amani-intro,
+.amani-editorial .amani-hero-stage ~ section {
+  position: relative;
+  z-index: 2;
+}
+.amani-editorial .amani-hero-scroll-label {
+  position: absolute;
+  z-index: 3;
+  left: clamp(20px, 4vw, 64px);
+  bottom: 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(41,35,33,.7);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.amani-editorial .amani-hero-scroll-label span {
+  display: inline-block;
+  font-size: 16px;
+  animation: amani-scroll-nudge 1.8s ease-in-out infinite;
+}
+@keyframes amani-scroll-nudge {
+  0%,100% { transform: translateY(-2px); }
+  50% { transform: translateY(4px); }
+}
+.amani-editorial .amani-department-gallery {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+}
+.amani-editorial .amani-department-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  color: var(--amani-ink);
+  text-decoration: none;
+}
+.amani-editorial .amani-department-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #e9ddcd;
+}
+.amani-editorial .amani-department-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 850ms cubic-bezier(.2,.7,.2,1), filter 500ms ease;
+}
+.amani-editorial .amani-department-card:hover .amani-department-photo img {
+  transform: scale(1.055);
+  filter: saturate(1.04);
+}
+.amani-editorial .amani-department-photo-index {
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.35);
+}
+.amani-editorial .amani-department-photo-arrow {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--amani-ink);
+  transition: transform 250ms ease, background 250ms ease, color 250ms ease;
+}
+.amani-editorial .amani-department-card:hover .amani-department-photo-arrow {
+  transform: rotate(-35deg);
+  background: var(--burgundy);
+  color: white;
+}
+.amani-editorial .amani-department-card-label {
+  margin-top: 17px;
+  color: var(--amani-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.amani-editorial .amani-department-card-title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.1;
+}
+@supports (animation-timeline: scroll()) {
+  .amani-editorial .amani-hero-artwork-image {
+    animation: amani-hero-image-settle linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 48vh;
+  }
+  @keyframes amani-hero-image-settle {
+    from { transform: scale(1.055); }
+    to { transform: scale(1); }
+  }
+}
+@media (max-width: 900px) {
+  .amani-editorial .amani-department-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 14px; }
+}
+@media (max-width: 640px) {
+  .amani-editorial .amani-hero-stage { height: 125svh; }
+  .amani-editorial .amani-hero-scroll-label { bottom: 18px; font-size: 8px; }
+  .amani-editorial .amani-department-gallery { gap: 24px 12px; }
+  .amani-editorial .amani-department-card-label { margin-top: 12px; font-size: 8px; }
+  .amani-editorial .amani-department-card-title { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amani-editorial .amani-hero-stage { height: 100svh; }
+  .amani-editorial .amani-hero-stage .amani-hero-artwork { position: relative; }
+  .amani-editorial .amani-hero-scroll-label span { animation: none; }
+  .amani-editorial .amani-department-photo img,
+  .amani-editorial .amani-department-photo-arrow { transition: none; }
+}
