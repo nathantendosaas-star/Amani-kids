@@ -50,8 +50,7 @@ export function CategoryPage() {
     return sorted;
   }, [category, filters, liveProducts, sort]);
 
-  if (!category) {
-    const categoryImageBySlug: Record<string, string> = {
+  const categoryImageBySlug: Record<string, string> = {
     sets: "images/clothes/outfits-sets/beige-brown-tracksuit/SaveClip.App_480648099_17998755059733646_7043339020650921972_n.jpg",
     rompers: "images/clothes/baby-rompers/pink-baby-outfit/SaveClip.App_485852303_18003282251733646_4813653378017709392_n.jpg",
     sweaters: "images/clothes/sweaters-cardigans/cream-brown-striped-cardigan/SaveClip.App_475104512_17996213198733646_321152189708242552_n.jpg",
@@ -60,7 +59,9 @@ export function CategoryPage() {
     blankets: "images/blankets/SaveClip.App_486412326_18003282848733646_4413716092943840569_n.jpg",
     bags: "images/backpacks/SaveClip.App_475531953_17996813192733646_6896767338634237291_n.jpg",
   };
-\n  return (
+
+  if (!category) {
+    return (
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
         <EmptyState
           title="Category not found"
