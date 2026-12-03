@@ -17,18 +17,21 @@ export function Home() {
 
   return (
     <div className="home-page amani-editorial">
-      <section className="amani-hero amani-hero-artwork" aria-label="Amani Kids — a little world for little people">
-        <picture className="amani-hero-artwork-picture">
-          <source media="(max-width: 640px)" srcSet="/images/hero/amani-blocks-mobile.png" />
-          <img
-            className="amani-hero-artwork-image"
-            src="/images/hero/amani-wooden-block-letters.png"
-            alt="The word Amani formed from colourful wooden children's building blocks in a warm sculptural play world"
-            fetchPriority="high"
-            decoding="async"
-          />
-        </picture>
-      </section>
+      <div className="amani-hero-stage">
+        <section className="amani-hero amani-hero-artwork" aria-label="Amani Kids — a little world for little people">
+          <picture className="amani-hero-artwork-picture">
+            <source media="(max-width: 640px)" srcSet="/images/hero/amani-blocks-mobile.png" />
+            <img
+              className="amani-hero-artwork-image"
+              src="/images/hero/amani-wooden-block-letters.png"
+              alt="The word Amani formed from colourful wooden children's building blocks in a warm sculptural play world"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+          <span className="amani-hero-scroll-label">A LITTLE WORLD FOR LITTLE PEOPLE <span aria-hidden="true">↓</span></span>
+        </section>
+      </div>
 
       <section className="amani-intro" aria-label="Welcome to Amani Kids">
         <div className="amani-section-index">02 — THE AMANI WORLD</div>
@@ -50,12 +53,26 @@ export function Home() {
           </div>
           <Link to="/shop" className="amani-underlined-link">Shop all departments <ArrowRight size={15} /></Link>
         </div>
-        <div className="amani-department-list">
-          {primaryCategories.map((cat, index) => (
-            <Link key={cat.slug} to={`/category/${cat.slug}`} className={`amani-department amani-department-${index + 1}`}>
-              <span className="amani-department-no">0{index + 1}</span>
-              <span className="amani-department-name">{cat.name}</span>
-              <span className="amani-department-arrow"><ArrowRight size={19} /></span>
+        <div className="amani-department-gallery">
+          {[
+            { slug: "sets", name: "Outfits & Sets", label: "THE EVERYDAY EDIT", image: "images/clothes/outfits-sets/beige-brown-tracksuit/SaveClip.App_480648099_17998755059733646_7043339020650921972_n.jpg", alt: "Children's coordinated outfit from the Amani collection" },
+            { slug: "rompers", name: "Baby Rompers", label: "LITTLE BEGINNINGS", image: "images/clothes/baby-rompers/pink-baby-outfit/SaveClip.App_485852303_18003282251733646_4813653378017709392_n.jpg", alt: "Baby romper from the Amani collection" },
+            { slug: "sweaters", name: "Sweaters & Cardigans", label: "SOFT LAYERS", image: "images/clothes/sweaters-cardigans/cream-brown-striped-cardigan/SaveClip.App_475104512_17996213198733646_321152189708242552_n.jpg", alt: "Striped children's cardigan from the Amani collection" },
+            { slug: "bags", name: "Backpacks & Bags", label: "READY FOR ADVENTURE", image: "images/backpacks/SaveClip.App_475531953_17996813192733646_6896767338634237291_n.jpg", alt: "Children's backpack from the Amani collection" },
+          ].map((item, index) => (
+            <Link key={item.slug} to={`/category/${item.slug}`} className={`amani-department-card amani-department-card-${index + 1}`}>
+              <div className="amani-department-photo">
+                <img
+                  src={`https://cdn.jsdelivr.net/gh/nathantendosaas-star/Amani-kids@main/${item.image}`}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="amani-department-photo-index">0{index + 1}</span>
+                <span className="amani-department-photo-arrow"><ArrowRight size={18} /></span>
+              </div>
+              <span className="amani-department-card-label">{item.label}</span>
+              <span className="amani-department-card-title">{item.name}</span>
             </Link>
           ))}
         </div>
