@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MotionConfig, useReducedMotion } from "motion/react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { CartDrawer } from "./components/cart/CartDrawer";
@@ -27,6 +27,10 @@ const AdminPage = lazy(() =>
   import("./pages/AdminPage").then((m) => ({ default: m.AdminPage }))
 );
 
+const MIN_ROUTE_LOADER_MS = 350;
+const REDUCED_ROUTE_LOADER_MS = 250;
+const ROUTE_LOADER_FAILSAFE_MS = 15000;
+
 function RouteFallback() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-24 text-center text-sm text-[var(--ink-soft)]">
@@ -35,71 +39,124 @@ function RouteFallback() {
   );
 }
 
+/** Signals only after the destination route (including any lazy chunk) has committed. */
+function RouteReadySignal({
+  pending,
+  onReady,
+}: {
+  pending: boolean;
+  onReady: () => void;
+}) {
+  useEffect(() => {
+    if (pending) onReady();
+  }, [pending, onReady]);
+
+  return null;
+}
+
 function StoreShell() {
   const location = useLocation();
   const prefersReduced = useReducedMotion();
 
-  const [displayLocation, setDisplayLocation] = useState(location);
   const [loaderMode, setLoaderMode] = useState<"initial" | "route" | null>("initial");
   const [loaderKey, setLoaderKey] = useState(0);
+  const [routePending, setRoutePending] = useState(false);
 
-  // Initial page load reveal
+  const hasMountedRef = useRef(false);
+  const routeTransitionRef = useRef(false);
+  const transitionStartedAtRef = useRef(0);
+  const initialTimerRef = useRef<number | null>(null);
+  const routeHideTimerRef = useRef<number | null>(null);
+  const routeFailsafeTimerRef = useRef<number | null>(null);
+
+  // The initial reveal is short; the app shell is already mounted when this timer starts.
   useEffect(() => {
-    const duration = prefersReduced ? 280 : 1050;
-    const timer = window.setTimeout(() => {
-      setLoaderMode((prev) => (prev === "initial" ? null : prev));
-    }, duration);
-    return () => window.clearTimeout(timer);
+    initialTimerRef.current = window.setTimeout(() => {
+      setLoaderMode((current) => (current === "initial" ? null : current));
+    }, prefersReduced ? 300 : 420);
+
+    return () => {
+      if (initialTimerRef.current !== null) {
+        window.clearTimeout(initialTimerRef.current);
+      }
+    };
   }, [prefersReduced]);
 
-  // Unified route transition using the exact same full-screen BrandLoader
-  useEffect(() => {
-    if (location.pathname === displayLocation.pathname) {
-      if (
-        location.search !== displayLocation.search ||
-        location.hash !== displayLocation.hash
-      ) {
-        setDisplayLocation(location);
-      }
+  // Show the loader before the browser paints the next route. This effect is keyed only
+  // to the router location, so rendering the new page cannot cancel its own hide timer.
+  useLayoutEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
       return;
     }
 
+    if (initialTimerRef.current !== null) {
+      window.clearTimeout(initialTimerRef.current);
+      initialTimerRef.current = null;
+    }
+    if (routeHideTimerRef.current !== null) {
+      window.clearTimeout(routeHideTimerRef.current);
+      routeHideTimerRef.current = null;
+    }
+    if (routeFailsafeTimerRef.current !== null) {
+      window.clearTimeout(routeFailsafeTimerRef.current);
+      routeFailsafeTimerRef.current = null;
+    }
+
+    transitionStartedAtRef.current = performance.now();
+    routeTransitionRef.current = true;
+    setRoutePending(true);
     setLoaderMode("route");
-    setLoaderKey((k) => k + 1);
+    setLoaderKey((key) => key + 1);
+    window.scrollTo({ top: 0, behavior: "auto" });
 
-    const swapDelay = prefersReduced ? 40 : 140;
-    const hideDelay = prefersReduced ? 200 : 520;
-
-    const swapTimer = window.setTimeout(() => {
-      setDisplayLocation(location);
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }, swapDelay);
-
-    const hideTimer = window.setTimeout(() => {
+    // A failed lazy chunk or unexpected render error must never leave a permanent overlay.
+    routeFailsafeTimerRef.current = window.setTimeout(() => {
+      routeTransitionRef.current = false;
+      setRoutePending(false);
       setLoaderMode(null);
-    }, hideDelay);
+    }, ROUTE_LOADER_FAILSAFE_MS);
 
     return () => {
-      window.clearTimeout(swapTimer);
-      window.clearTimeout(hideTimer);
+      if (routeHideTimerRef.current !== null) {
+        window.clearTimeout(routeHideTimerRef.current);
+        routeHideTimerRef.current = null;
+      }
+      if (routeFailsafeTimerRef.current !== null) {
+        window.clearTimeout(routeFailsafeTimerRef.current);
+        routeFailsafeTimerRef.current = null;
+      }
     };
-  }, [
-    location,
-    displayLocation.pathname,
-    displayLocation.search,
-    displayLocation.hash,
-    prefersReduced,
-  ]);
+  }, [location.key]);
 
-  const isPendingSwap = location.pathname !== displayLocation.pathname;
-  const loaderVisible = loaderMode !== null || isPendingSwap;
-  const activeMode = isPendingSwap ? "route" : loaderMode ?? "route";
+  const handleRouteReady = useCallback(() => {
+    if (!routeTransitionRef.current) return;
+
+    routeTransitionRef.current = false;
+    setRoutePending(false);
+
+    if (routeFailsafeTimerRef.current !== null) {
+      window.clearTimeout(routeFailsafeTimerRef.current);
+      routeFailsafeTimerRef.current = null;
+    }
+
+    const minimum = prefersReduced
+      ? REDUCED_ROUTE_LOADER_MS
+      : MIN_ROUTE_LOADER_MS;
+    const elapsed = performance.now() - transitionStartedAtRef.current;
+    const remaining = Math.max(0, minimum - elapsed);
+
+    routeHideTimerRef.current = window.setTimeout(() => {
+      setLoaderMode(null);
+      routeHideTimerRef.current = null;
+    }, remaining);
+  }, [prefersReduced]);
 
   return (
     <>
       <BrandLoader
-        isVisible={loaderVisible}
-        mode={activeMode}
+        isVisible={loaderMode !== null}
+        mode={loaderMode ?? "route"}
         loaderKey={loaderKey}
       />
 
@@ -108,7 +165,7 @@ function StoreShell() {
 
         <main className="flex-1">
           <Suspense fallback={<RouteFallback />}>
-            <Routes location={displayLocation}>
+            <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/shop" element={<Shop />} />
               <Route path="/category/:slug" element={<CategoryPage />} />
@@ -124,6 +181,11 @@ function StoreShell() {
               <Route path="/admin" element={<AdminPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
+            <RouteReadySignal
+              key={location.key}
+              pending={routePending}
+              onReady={handleRouteReady}
+            />
           </Suspense>
         </main>
 
