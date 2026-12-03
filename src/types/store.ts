@@ -4,7 +4,6 @@ export type CategorySlug =
   | "sets"
   | "rompers"
   | "sweaters"
-  | "dresses"
   | "overalls"
   | "blankets"
   | "bags";

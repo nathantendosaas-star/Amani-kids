@@ -75,7 +75,7 @@ export function Home() {
         </div>
         <div className="amani-more-categories">
           <span>MORE TO DISCOVER</span>
-          {CATEGORIES.slice(4).map((cat) => <Link key={cat.slug} to={`/category/${cat.slug}`}>{cat.shortName}</Link>)}
+          {CATEGORIES.slice(3).map((cat) => <Link key={cat.slug} to={`/category/${cat.slug}`}>{cat.shortName}</Link>)}
         </div>
       </section>
 

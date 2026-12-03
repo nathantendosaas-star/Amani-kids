@@ -20,15 +20,6 @@ export const COMING_SOON_TEASERS: ComingSoonTeaser[] = [
     eta: "Upcoming drop",
   },
   {
-    id: "cs-003",
-    title: "Junior Girls Occasion Edit",
-    blurb: "Tailored celebration dresses and coordinated sets for ages 6 to 14 years.",
-    slotLabel: "Teaser Slot · Junior Edit (4:5)",
-    imagePath: "coming-soon/junior-edit/01.webp",
-    ageGroups: ["2-3y+"],
-    eta: "Upcoming drop",
-  },
-  {
     id: "cs-004",
     title: "Nursery Travel & Stroller Bags",
     blurb: "Compact quilted organizers and weekend bags for parents on the go.",

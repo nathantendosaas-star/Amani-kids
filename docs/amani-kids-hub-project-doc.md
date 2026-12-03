@@ -103,7 +103,6 @@ Collected from the store's Instagram (`@amani_kids_hub`), its shop signage, and 
 - Overalls (3 to 12 months)
 - Sweater two-piece sets
 - Fur outfits (0 to 24 months)
-- Dresses (3 to 9 years)
 - Boys' two-piece outfits (1 to 5 years)
 - Heavy, soft baby blankets
 - Girls' outfits up to 14 years (seen on a TikTok)
@@ -121,7 +120,7 @@ Collected from the store's Instagram (`@amani_kids_hub`), its shop signage, and 
 - "KIDS HUB" below it in burgundy with horizontal dashes on either side.
 - The profile badge is a small hot-pink-outlined sign with multicolor "AMANI," "KIDS HUB," a yellow **tent** graphic, and the tagline "Baby to Kids Closet."
 - The shop wall is a soft **peach**.
-- Their product photos are warm-toned: pink satin dress, rust-orange pinafore, burgundy-and-cream fur set, pastel striped rompers, red top with dark trousers.
+- Their product photos include a burgundy-and-cream fur set, pastel striped rompers, and coordinated tops-and-trousers outfits.
 
 ---
 
@@ -387,7 +386,7 @@ Provide variants: `btn-foam--pink`, `btn-foam--mustard` (dark text), `btn-ghost`
 5. **Gift bundles**
    - 3 curated bundle cards built from existing products, for example "Newborn Welcome Set," "Cozy Winter Set," "Little Princess Set." Bundle price is a placeholder.
 6. **Shop by category**
-   - Tiles: Sets, Dresses, Overalls, Sweaters, Blankets. Each with a pastel blob and one product photo.
+   - Tiles: Sets, Rompers, Sweaters, Overalls, Blankets, and Bags. Each with a pastel blob and one product photo.
 7. **Coming Soon teaser**
    - A horizontal row of 3-4 blurred teaser cards with a "Coming soon" ribbon and **Notify me** button. Link to `/coming-soon`.
 8. **Why parents love shopping here** (placeholder content, keep generic and honest)
@@ -405,7 +404,7 @@ Provide variants: `btn-foam--pink`, `btn-foam--mustard` (dark text), `btn-ghost`
 
 **Filters**
 - Age group (the five chips, multi-select).
-- Category: Sets, Dresses, Overalls, Sweaters, Blankets, Outerwear, Other.
+- Category: Sets, Rompers, Sweaters, Overalls, Blankets, and Bags.
 - Gender: Boys, Girls, Unisex.
 - Price range slider (UGX, placeholder range).
 - "New arrivals only" toggle (products published from the vault with a New badge).
@@ -787,9 +786,6 @@ amani-kids-hub-images/            (public GitHub repo)
         01.webp
         02.webp
         03.webp
-      pink-satin-dress/
-        01.webp
-        02.webp
       burgundy-fur-set/
         01.webp
         02.webp
@@ -860,7 +856,7 @@ export const IMAGE_BASE_URL =
 export const img = (path: string) => `${IMAGE_BASE_URL}/${path}`;
 ```
 
-Swapping hosts later is then a one-line change. Product data stores **relative paths only** (for example `products/pink-satin-dress/01.webp`), never full URLs.
+Swapping hosts later is then a one-line change. Product data stores **relative paths only** (for example `products/example-product/01.webp`), never full URLs.
 
 ### 11.4 Loading behavior
 
@@ -882,7 +878,7 @@ Swapping hosts later is then a one-line change. Product data stores **relative p
 | `id` | string | `p-001`, `p-002`, ... |
 | `slug` | string | Matches the image folder name |
 | `name` | string | Placeholder names until the client supplies real ones |
-| `category` | enum | `sets`, `dresses`, `overalls`, `sweaters`, `blankets`, `outerwear`, `other` |
+| `category` | enum | `sets`, `rompers`, `sweaters`, `overalls`, `blankets`, `bags` |
 | `gender` | enum | `boys`, `girls`, `unisex` |
 | `ageGroups` | string[] | From `0-3m`, `3-6m`, `6-12m`, `1-2y`, `2-3y+` |
 | `price` | number | UGX, **placeholder** |
@@ -931,7 +927,7 @@ Write a small script (`scripts/build-products.mjs`) that scans the `images/produ
 
 ### 12.5 Placeholder pricing
 
-Prices are **placeholders** and must be replaced with the store's real prices. Suggested placeholder bands for the demo: blankets 35,000-55,000; sets 45,000-75,000; dresses 40,000-70,000; outerwear and fur sets 60,000-95,000. Display with thousands separators: `UGX 65,000`.
+Prices are **placeholders** and must be replaced with the store's real prices. Suggested placeholder bands for the demo: blankets 35,000-55,000; sets 45,000-75,000; outerwear and fur sets 60,000-95,000. Display with thousands separators: `UGX 65,000`.
 
 ---
 

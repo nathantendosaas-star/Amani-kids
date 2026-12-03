@@ -54,7 +54,7 @@ export const AGE_GROUPS: AgeGroupMeta[] = [
     color: "var(--pink)",
     tint: "var(--pink-tint)",
     textColor: "#FFFFFF",
-    description: "Growing kids closet, occasion dresses & backpacks",
+    description: "Growing kids wardrobe & backpacks",
   },
 ];
 
@@ -94,15 +94,6 @@ export const CATEGORIES: CategoryMeta[] = [
       "Warm knit two-piece sweater sets, cardigans, and cozy fur-lined outerwear for cool Kampala mornings.",
     bannerSlotLabel: "Category Banner · Sweaters & Cardigans (16:9)",
     accentTint: "var(--blue-tint)",
-  },
-  {
-    slug: "dresses",
-    name: "Dresses & Girls",
-    shortName: "Dresses",
-    description:
-      "Celebration satin dresses, pinafores, and everyday girls' outfits ranging from toddlers up to 14 years.",
-    bannerSlotLabel: "Category Banner · Dresses & Girls (16:9)",
-    accentTint: "var(--pink-tint)",
   },
   {
     slug: "overalls",

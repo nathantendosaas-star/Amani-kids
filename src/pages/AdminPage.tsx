@@ -559,7 +559,7 @@ export function AdminPage() {
               Reset Demo State
             </h2>
             <p className="text-xs text-[var(--ink-soft)]">
-              Restores the original 20 live / 8 vault product split and clears local bag, wishlist, simulated orders, and sign-ups.
+              Restores the original 17 live / 7 vault product split and clears local bag, wishlist, simulated orders, and sign-ups.
             </p>
             <button
               type="button"
