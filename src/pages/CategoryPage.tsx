@@ -116,7 +116,8 @@ export function CategoryPage() {
           <ProductImage
             alt={`${category.name} banner`}
             aspectRatio="16/9"
-            slotLabel={category.bannerSlotLabel}\n            src={categoryImageBySlug[category.slug]}
+            slotLabel={category.bannerSlotLabel}
+            src={categoryImageBySlug[category.slug]}
           />
         </div>
       </div>
