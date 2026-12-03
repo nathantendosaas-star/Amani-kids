@@ -184,7 +184,7 @@ export function Shop() {
   }, [filters, queryParam, sort]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12">
+    <div className="amani-catalog-page mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12">
       <Breadcrumbs items={[{ label: "Shop" }]} />
 
       <div className="pb-6 border-b border-[var(--line)]">
