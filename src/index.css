@@ -717,7 +717,24 @@ header.sticky nav a, header.sticky nav button {
 }
 
 
-/* Home header overlays the campaign artwork with no surface until the hero ends. */
+/* Homepage header sits directly over the hero artwork. Keep the surface fully absent
+   while the hero is behind it; retain the existing controls and wordmark styling. */
+.amani-editorial header.amani-home-header,
+.amani-editorial header.amani-home-header-over-hero {
+  position: fixed !important;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  width: 100%;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 .amani-editorial header.amani-home-header {
   position: fixed !important;
   inset: 0 0 auto 0;
@@ -896,4 +913,222 @@ header.sticky nav a, header.sticky nav button {
   .amani-editorial .amani-hero-scroll-label span { animation: none; }
   .amani-editorial .amani-department-photo img,
   .amani-editorial .amani-department-photo-arrow { transition: none; }
+}
+
+
+/* Scroll motion pass: restrained hero depth and section reveals. */
+.amani-editorial .amani-hero-artwork {
+  overflow: hidden;
+}
+.amani-editorial .amani-hero-artwork-image {
+  --amani-parallax-y: 0px;
+  transform: translate3d(0, var(--amani-parallax-y), 0) scale(1.12);
+  transform-origin: center center;
+  will-change: transform;
+  animation: none !important;
+}
+.amani-editorial .amani-reveal-ready {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 760ms cubic-bezier(.2,.7,.2,1),
+    transform 760ms cubic-bezier(.2,.7,.2,1);
+}
+.amani-editorial .amani-reveal-ready.is-in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.amani-editorial .amani-department-card.amani-reveal-ready:nth-child(2) { transition-delay: 90ms; }
+.amani-editorial .amani-department-card.amani-reveal-ready:nth-child(3) { transition-delay: 180ms; }
+.amani-editorial .amani-department-card.amani-reveal-ready:nth-child(4) { transition-delay: 270ms; }
+.amani-editorial .amani-department-photo img {
+  transition: transform 900ms cubic-bezier(.2,.7,.2,1), filter 500ms ease;
+}
+.amani-editorial .amani-department-card:hover .amani-department-photo img {
+  transform: scale(1.07);
+}
+@media (max-width: 640px) {
+  .amani-editorial .amani-hero-artwork-image {
+    transform: translate3d(0, calc(var(--amani-parallax-y) * .55), 0) scale(1.1);
+  }
+  .amani-editorial .amani-reveal-ready {
+    transform: translate3d(0, 20px, 0);
+    transition-duration: 620ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amani-editorial .amani-hero-artwork-image {
+    transform: none !important;
+    will-change: auto;
+  }
+  .amani-editorial .amani-reveal-ready,
+  .amani-editorial .amani-reveal-ready.is-in-view {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .amani-editorial .amani-department-photo img {
+    transition: none;
+  }
+}
+
+
+/* Native scroll-linked hero cover.
+   The hero is pinned while the intro panel rises over it. Because this is
+   ordinary document scroll + sticky positioning (not a timed animation),
+   the cover follows the exact scroll position and reverses one-for-one. */
+.home-page {
+  overflow: clip;
+}
+.amani-editorial .amani-hero-stage {
+  position: relative;
+  z-index: 0;
+  height: 200svh;
+  isolation: isolate;
+  overflow: visible;
+}
+.amani-editorial .amani-hero-stage .amani-hero-artwork {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  min-height: 100svh;
+}
+.amani-editorial .amani-hero-stage + .amani-intro {
+  position: relative;
+  z-index: 3;
+  margin-top: -100svh;
+  min-height: 100svh;
+  background: var(--ivory);
+  will-change: auto;
+}
+.amani-editorial .amani-hero-stage ~ section {
+  position: relative;
+  z-index: 2;
+}
+.amani-editorial .amani-hero-artwork-image {
+  transform: none !important;
+  animation: none !important;
+  will-change: auto;
+}
+.amani-editorial .amani-hero-scroll-label span {
+  animation: none;
+}
+@media (max-width: 640px) {
+  .amani-editorial .amani-hero-stage { height: 200svh; }
+  .amani-editorial .amani-hero-stage .amani-hero-artwork {
+    height: 100svh;
+    min-height: 100svh;
+  }
+  .amani-editorial .amani-hero-stage + .amani-intro {
+    margin-top: -100svh;
+    min-height: 100svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amani-editorial .amani-hero-stage { height: 100svh; }
+  .amani-editorial .amani-hero-stage .amani-hero-artwork { position: relative; }
+  .amani-editorial .amani-hero-stage + .amani-intro {
+    margin-top: 0;
+    min-height: 0;
+  }
+}
+
+/* One shared footer system for every route, including non-editorial pages. */
+.amani-footer,
+.amani-editorial .amani-footer {
+  display: block;
+  width: 100%;
+  padding: 66px clamp(20px, 5vw, 72px) 28px;
+  border: 0;
+  background: #282220;
+  color: #fffaf5;
+}
+.amani-footer-inner {
+  width: min(1440px, 100%);
+  margin-inline: auto;
+}
+.amani-footer-top {
+  display: grid;
+  grid-template-columns: minmax(220px,1.65fr) repeat(3,minmax(130px,1fr));
+  gap: clamp(24px,4vw,58px);
+  padding-bottom: 50px;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+}
+.amani-footer-brand { max-width: 360px; }
+.amani-footer-logo { display: inline-flex; text-decoration: none; }
+.amani-footer-tagline {
+  margin: 22px 0 0;
+  color: #f3c76d !important;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+.amani-footer-address {
+  margin: 20px 0 0;
+  color: rgba(255,250,245,.78);
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.9;
+}
+.amani-footer-address a { color: inherit; text-decoration: none; }
+.amani-footer-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 17px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255,255,255,.48);
+  color: rgba(255,250,245,.9);
+  font-size: 11px;
+  text-decoration: none;
+}
+.amani-footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+.amani-footer-column h3 {
+  margin: 3px 0 8px;
+  color: #f3c76d !important;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.amani-footer-column a {
+  color: rgba(255,250,245,.78);
+  font-size: 12px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.amani-footer a:hover { color: #f3c76d !important; }
+.amani-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 22px;
+  color: rgba(255,250,245,.54);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+@media (max-width: 800px) {
+  .amani-footer-top {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 34px 24px;
+  }
+  .amani-footer-brand { grid-column: 1 / -1; max-width: 420px; }
+}
+@media (max-width: 640px) {
+  .amani-footer { padding: 52px 22px 25px; }
+  .amani-footer-top { gap: 30px 18px; padding-bottom: 38px; }
+  .amani-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    line-height: 1.5;
+  }
 }

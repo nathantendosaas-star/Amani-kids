@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { ArrowRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ProductGrid } from "../components/product/ProductGrid";
 import { SITE } from "../config/site";
@@ -33,12 +33,12 @@ export function Home() {
       </div>
 
       <section className="amani-intro" aria-label="Welcome to Amani Kids">
-        <div className="amani-section-index">02 — THE AMANI WORLD</div>
+        <div className="amani-section-index">THE AMANI WORLD</div>
         <div className="amani-intro-main">
           <h2>Little moments.<br /><span>Big memories.</span></h2>
           <div className="amani-intro-aside">
             <p>From first days to first adventures, find pieces chosen for comfort, colour and the joy of being little.</p>
-            <Link to="/shop" className="amani-underlined-link">Discover Amani <ArrowRight size={15} /></Link>
+            <Link to="/shop" className="amani-underlined-link">Discover Amani</Link>
           </div>
         </div>
         <div className="amani-colour-rule" aria-hidden="true"><i /><i /><i /><i /><i /></div>
@@ -50,7 +50,7 @@ export function Home() {
             <span className="amani-kicker"><span /> FIND THEIR NEXT FAVOURITE</span>
             <h2 id="amani-departments-title">A place for every<br /><em>little stage.</em></h2>
           </div>
-          <Link to="/shop" className="amani-underlined-link">Shop all departments <ArrowRight size={15} /></Link>
+          <Link to="/shop" className="amani-underlined-link">Shop all departments</Link>
         </div>
         <div className="amani-department-gallery">
           {[
@@ -67,8 +67,6 @@ export function Home() {
                   loading="lazy"
                   decoding="async"
                 />
-                <span className="amani-department-photo-index">0{index + 1}</span>
-                <span className="amani-department-photo-arrow"><ArrowRight size={18} /></span>
               </div>
               <span className="amani-department-card-label">{item.label}</span>
               <span className="amani-department-card-title">{item.name}</span>
@@ -83,7 +81,7 @@ export function Home() {
 
       <section className="amani-age-story">
         <div className="amani-age-story-top">
-          <span>03 — GROWING WITH THEM</span>
+          <span>GROWING WITH THEM</span>
           <span>FROM THE VERY FIRST DAYS</span>
         </div>
         <div className="amani-age-story-copy">
@@ -92,9 +90,9 @@ export function Home() {
           <p>Explore the collection by age and find something just right for the little person in your life.</p>
         </div>
         <div className="amani-age-links">
-          {AGE_GROUPS.map((age, index) => (
+          {AGE_GROUPS.map((age) => (
             <Link key={age.id} to={`/shop?age=${age.id}`}>
-              <span>0{index + 1}</span><strong>{age.shortLabel}</strong><ArrowRight size={16} />
+              <strong>{age.shortLabel}</strong>
             </Link>
           ))}
         </div>
@@ -106,7 +104,7 @@ export function Home() {
             <span className="amani-kicker"><span /> THE CURRENT EDIT</span>
             <h2 id="amani-featured-title">Picked for <em>them.</em></h2>
           </div>
-          <Link to="/shop" className="amani-underlined-link">View all {liveProducts.length} pieces <ArrowRight size={15} /></Link>
+          <Link to="/shop" className="amani-underlined-link">View all {liveProducts.length} pieces</Link>
         </div>
         <ProductGrid products={featuredProducts} />
       </section>
@@ -118,7 +116,7 @@ export function Home() {
           <p>Come browse the collection in person at {SITE.shortAddress}, or message us if you need a hand choosing a size or finding a gift.</p>
           <div className="amani-visit-actions">
             <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">Get directions <MapPin size={15} /></a>
-            <a href={waLink(`Hello ${SITE.name}! I would like to browse and order outfits.`)} target="_blank" rel="noopener noreferrer">Chat on WhatsApp <ArrowRight size={15} /></a>
+            <a href={waLink(`Hello ${SITE.name}! I would like to browse and order outfits.`)} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
           </div>
         </div>
         <div className="amani-visit-image">
