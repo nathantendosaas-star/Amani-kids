@@ -1,0 +1,6 @@
+{
+  "name": "Amani Kids Hub",
+  "description": "Amani Kids Hub — Baby to Kids Closet. Thoughtfully curated children's clothing, sets, rompers, sweaters, blankets, and accessories in Kampala, Uganda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
