@@ -55,7 +55,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 bg-[var(--ivory)]/95 backdrop-blur-sm border-b border-[var(--line)] transition-shadow duration-200 ${
+        className={`sticky top-0 z-50 bg-[var(--ivory)]/95 backdrop-blur-sm border-b border-[var(--line)] transition-shadow duration-200 ${location.pathname === "/" ? "amani-home-header" : ""} ${
           scrolled ? "shadow-[0_2px_12px_rgba(30,26,27,0.05)]" : ""
         }`}
       >
