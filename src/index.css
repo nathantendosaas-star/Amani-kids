@@ -715,3 +715,42 @@ header.sticky nav a, header.sticky nav button {
 @media (prefers-reduced-motion: reduce) {
   .amani-hero-artwork-image { transition: none; }
 }
+
+
+/* Home header overlays the campaign artwork with no surface until the hero ends. */
+.amani-editorial header.amani-home-header {
+  position: fixed !important;
+  inset: 0 0 auto 0;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: background-color 320ms ease, backdrop-filter 320ms ease, box-shadow 320ms ease;
+}
+.amani-editorial header.amani-home-header-scrolled {
+  background: rgba(255,253,248,.82) !important;
+  background-color: rgba(255,253,248,.82) !important;
+  border-bottom: 1px solid rgba(41,35,33,.10) !important;
+  box-shadow: 0 8px 28px rgba(41,35,33,.07) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+}
+.amani-editorial .amani-hero-artwork { height: 100svh; min-height: 100svh; }
+.amani-hero-artwork-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.amani-hero-artwork-image {
+  padding: 0 !important;
+  object-fit: cover;
+  object-position: center center;
+}
+@media (max-width: 640px) {
+  .amani-editorial header.amani-home-header .max-w-7xl { min-height: 66px; }
+  .amani-hero-artwork-image { object-fit: cover; object-position: center center; }
+}

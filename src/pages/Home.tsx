@@ -18,13 +18,16 @@ export function Home() {
   return (
     <div className="home-page amani-editorial">
       <section className="amani-hero amani-hero-artwork" aria-label="Amani Kids — a little world for little people">
-        <img
-          className="amani-hero-artwork-image"
-          src="/images/hero/amani-wooden-block-letters.png"
-          alt="The word Amani formed from colourful wooden children's building blocks in a warm sculptural play world"
-          fetchPriority="high"
-          decoding="async"
-        />
+        <picture className="amani-hero-artwork-picture">
+          <source media="(max-width: 640px)" srcSet="/images/hero/amani-blocks-mobile.png" />
+          <img
+            className="amani-hero-artwork-image"
+            src="/images/hero/amani-wooden-block-letters.png"
+            alt="The word Amani formed from colourful wooden children's building blocks in a warm sculptural play world"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
       </section>
 
       <section className="amani-intro" aria-label="Welcome to Amani Kids">

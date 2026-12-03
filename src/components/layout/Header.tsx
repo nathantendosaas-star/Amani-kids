@@ -9,16 +9,28 @@ import { CompactWordmark } from "../art/BrandArtwork";
 export function Header() {
   const { cartCount, wishlist, setCartOpen, setSearchOpen } = useStore();
   const [scrolled, setScrolled] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(location.pathname === "/");
   const [menuOpen, setMenuOpen] = useState(false);
   const [catOpen, setCatOpen] = useState(false);
   const catRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const updateHeaderState = () => {
+      const isHome = location.pathname === "/";
+      const hero = document.querySelector<HTMLElement>(".amani-hero-artwork");
+      const stillOverHero = Boolean(isHome && hero && hero.getBoundingClientRect().bottom > 0);
+      setHeroVisible(stillOverHero);
+      setScrolled(window.scrollY > 8);
+    };
+    updateHeaderState();
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+    window.addEventListener("resize", updateHeaderState);
+    return () => {
+      window.removeEventListener("scroll", updateHeaderState);
+      window.removeEventListener("resize", updateHeaderState);
+    };
+  }, [location.pathname]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -55,7 +67,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 bg-[var(--ivory)]/95 backdrop-blur-sm border-b border-[var(--line)] transition-shadow duration-200 ${location.pathname === "/" ? "amani-home-header" : ""} ${
+        className={`z-50 bg-[var(--ivory)]/95 backdrop-blur-sm border-b border-[var(--line)] transition-all duration-300 ${location.pathname === "/" ? "amani-home-header" : "sticky top-0"} ${location.pathname === "/" && !heroVisible ? "amani-home-header-scrolled" : ""} ${
           scrolled ? "shadow-[0_2px_12px_rgba(30,26,27,0.05)]" : ""
         }`}
       >
