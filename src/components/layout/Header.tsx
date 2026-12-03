@@ -176,14 +176,14 @@ export function Header() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 bg-[var(--ink)]/30"
+              className="fixed inset-0 bg-[var(--ink)]/35 backdrop-blur-[3px]"
             />
             <motion.aside
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-y-0 left-0 w-[84vw] max-w-sm bg-[var(--ivory)] border-r border-[var(--line)] flex flex-col"
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-y-0 left-0 w-[88vw] max-w-[400px] rounded-r-[24px] bg-[var(--ivory)] border-r border-[var(--line)] shadow-[24px_0_80px_rgba(36,32,34,.16)] flex flex-col overflow-hidden"
             >
               <div className="flex items-center justify-between px-6 h-15 border-b border-[var(--line)]">
                 <CompactWordmark />
@@ -197,7 +197,7 @@ export function Header() {
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-6 py-6 space-y-8">
+              <div className="flex-1 overflow-y-auto px-7 py-7 space-y-9">
                 <div className="space-y-1">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-soft)] pb-2">
                     Shop

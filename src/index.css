@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -24,8 +24,8 @@
   --brand-green: #237a33;
   --brand-red: #c92a2a;
   --brand-pink: #d4246b;
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -37,7 +37,7 @@
   ::selection { background: #f1d8e1; color: var(--ink); }
 }
 
-.btn-primary,.btn-secondary,.btn-whatsapp { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-height:48px; padding:.82rem 1.35rem; border-radius:3px; font-size:.875rem; font-weight:700; cursor:pointer; white-space:nowrap; transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease; }
+.btn-primary,.btn-secondary,.btn-whatsapp { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; min-height:48px; padding:.82rem 1.35rem; border-radius:999px; font-size:.875rem; font-weight:700; cursor:pointer; white-space:nowrap; transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease; }
 .btn-primary { color:#fff; background:var(--burgundy); border:1px solid var(--burgundy); }
 .btn-primary:hover:not(:disabled) { background:var(--burgundy-hover); border-color:var(--burgundy-hover); transform:translateY(-1px); }
 .btn-secondary { color:var(--ink); background:transparent; border:1px solid var(--line-strong); }
@@ -159,4 +159,65 @@ header.sticky nav a[aria-current="page"] { color:var(--burgundy); }
 @media (max-width:640px) {
   header.sticky .max-w-7xl { min-height:62px; }
   .product-grid { gap:14px; }
+}
+
+
+/* Nathan Scales benchmark: confident geometric display type, precise sans UI,
+   soft glass surfaces and deliberately eased movement — Amani colours stay intact. */
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --motion-fast: 220ms;
+  --motion-base: 420ms;
+}
+html { scroll-padding-top: 5rem; }
+body { text-rendering: optimizeLegibility; }
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -.055em;
+}
+p, label, input, button, a { text-wrap: pretty; }
+a, button, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, .category-editorial, .product-card, .product-grid article {
+  transition-timing-function: var(--motion-ease);
+}
+.btn-primary, .btn-secondary, .btn-whatsapp {
+  border-radius: 999px;
+  transition-duration: var(--motion-fast);
+}
+.btn-primary { box-shadow: 0 8px 22px rgba(141,33,69,.13); }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 12px 28px rgba(141,33,69,.2); }
+.home-hero h1 { letter-spacing: -.075em; }
+.section-heading h2, .visit-copy h2, .age-band-inner h2 {
+  letter-spacing: -.06em;
+}
+.category-editorial {
+  border-radius: 18px;
+  transition: transform 420ms var(--motion-ease), box-shadow 420ms var(--motion-ease);
+}
+.category-editorial:hover {
+  box-shadow: 0 18px 42px rgba(36,32,34,.09);
+}
+.home-hero-visual img, .visit-photo img {
+  transition: transform 900ms var(--motion-ease);
+}
+.home-hero-visual:hover img, .visit-photo:hover img { transform: scale(1.025); }
+header.sticky {
+  background: rgba(255,253,248,.82);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  transition: background-color 300ms var(--motion-ease), box-shadow 300ms var(--motion-ease);
+}
+header.sticky .max-w-7xl { min-height: 76px; }
+header.sticky nav a, header.sticky nav button {
+  transition: color 220ms var(--motion-ease), border-color 220ms var(--motion-ease);
+}
+@media (max-width: 640px) {
+  header.sticky .max-w-7xl { min-height: 66px; }
+  .home-hero-visual img { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .home-hero-visual img, .visit-photo img { transition: none; }
 }
