@@ -50,6 +50,16 @@ export function CategoryPage() {
     return sorted;
   }, [category, filters, liveProducts, sort]);
 
+  const categoryImageBySlug: Record<string, string> = {
+    sets: "images/clothes/outfits-sets/beige-brown-tracksuit/SaveClip.App_480648099_17998755059733646_7043339020650921972_n.jpg",
+    rompers: "images/clothes/baby-rompers/pink-baby-outfit/SaveClip.App_485852303_18003282251733646_4813653378017709392_n.jpg",
+    sweaters: "images/clothes/sweaters-cardigans/cream-brown-striped-cardigan/SaveClip.App_475104512_17996213198733646_321152189708242552_n.jpg",
+    dresses: "images/clothes/outfits-sets/yellow-cartoon-shirt-shorts/SaveClip.App_481021081_17999339771733646_8985603154061008709_n.jpg",
+    overalls: "images/clothes/baby-rompers/white-printed-footed-romper/SaveClip.App_487174314_18003282239733646_1662181239180983755_n.jpg",
+    blankets: "images/blankets/SaveClip.App_486412326_18003282848733646_4413716092943840569_n.jpg",
+    bags: "images/backpacks/SaveClip.App_475531953_17996813192733646_6896767338634237291_n.jpg",
+  };
+
   if (!category) {
     return (
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16">
@@ -107,6 +117,7 @@ export function CategoryPage() {
             alt={`${category.name} banner`}
             aspectRatio="16/9"
             slotLabel={category.bannerSlotLabel}
+            src={categoryImageBySlug[category.slug]}
           />
         </div>
       </div>

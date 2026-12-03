@@ -17,9 +17,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Burgundy & Cream"],
     price: 72000,
     imageSlots: [
-      { path: "products/burgundy-cream-fur-set/01.webp", label: "Front Studio View", fit: "cover" },
-      { path: "products/burgundy-cream-fur-set/02.webp", label: "Vest Texture Detail", fit: "cover" },
-      { path: "products/burgundy-cream-fur-set/03.webp", label: "Back & Collar View", fit: "cover" },
+      { path: "images/clothes/sweaters-cardigans/black-white-striped-cardigan/SaveClip.App_475135235_17996213129733646_7611867040681619369_n.jpg", label: "Front Studio View", fit: "cover" },
+      { path: "images/clothes/sweaters-cardigans/brown-striped-cardigan/SaveClip.App_475268599_17996213138733646_5002085590748026323_n.jpg", label: "Vest Texture Detail", fit: "cover" },
+      { path: "images/clothes/sweaters-cardigans/cream-brown-striped-cardigan/SaveClip.App_475104512_17996213198733646_321152189708242552_n.jpg", label: "Back & Collar View", fit: "cover" },
     ],
     description:
       "Plush cream faux-fur vest paired with a warm burgundy knit long-sleeve top and matching trousers. Placeholder demo item representing Amani Kids Hub winter fur sets.",
@@ -44,8 +44,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Blush Pink"],
     price: 68000,
     imageSlots: [
-      { path: "products/pink-satin-celebration-dress/01.webp", label: "Full Dress Portrait", fit: "cover" },
-      { path: "products/pink-satin-celebration-dress/02.webp", label: "Bodice & Bow Detail", fit: "cover" },
+      { path: "images/clothes/outfits-sets/beige-brown-tracksuit/SaveClip.App_480648099_17998755059733646_7043339020650921972_n.jpg", label: "Full Dress Portrait", fit: "cover" },
+      { path: "images/clothes/outfits-sets/black-white-striped-set/SaveClip.App_479956704_17998755032733646_4292379318950374016_n.jpg", label: "Bodice & Bow Detail", fit: "cover" },
     ],
     description:
       "Smooth satin party dress with soft cotton inner lining and waist sash for birthdays and family occasions. Placeholder demo item.",
@@ -69,8 +69,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Heather Grey & Red"],
     price: 52000,
     imageSlots: [
-      { path: "products/boys-grey-red-two-piece/01.webp", label: "Two-Piece Flatlay", fit: "cover" },
-      { path: "products/boys-grey-red-two-piece/02.webp", label: "Fabric Close-Up", fit: "cover" },
+      { path: "images/clothes/outfits-sets/beige-brown-tracksuit/SaveClip.App_480648099_17998755059733646_7043339020650921972_n.jpg", label: "Two-Piece Flatlay", fit: "cover" },
+      { path: "images/clothes/outfits-sets/black-white-striped-set/SaveClip.App_479956704_17998755032733646_4292379318950374016_n.jpg", label: "Fabric Close-Up", fit: "cover" },
     ],
     description:
       "Soft cotton pullover paired with dark navy joggers for effortless everyday wear. Placeholder demo pricing and copy.",
@@ -95,8 +95,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Cream Multi-Stripe", "Soft Oat"],
     price: 42000,
     imageSlots: [
-      { path: "products/pastel-striped-ribbed-romper/01.webp", label: "Romper Front View", fit: "cover" },
-      { path: "products/pastel-striped-ribbed-romper/02.webp", label: "Snap Closure Detail", fit: "cover" },
+      { path: "images/clothes/baby-rompers/pink-baby-outfit/SaveClip.App_485852303_18003282251733646_4813653378017709392_n.jpg", label: "Romper Front View", fit: "cover" },
+      { path: "images/clothes/baby-rompers/pink-dotted-sleeper/SaveClip.App_486633403_18003282221733646_6927035402330215863_n.jpg", label: "Snap Closure Detail", fit: "cover" },
     ],
     description:
       "Breathable ribbed cotton romper with easy snap fasteners for quick diaper changes. Placeholder demo item.",
@@ -121,8 +121,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Rust Terracotta & Ivory"],
     price: 58000,
     imageSlots: [
-      { path: "products/rust-orange-corduroy-pinafore/01.webp", label: "Pinafore Outfit View", fit: "cover" },
-      { path: "products/rust-orange-corduroy-pinafore/02.webp", label: "Pocket & Strap Detail", fit: "cover" },
+      { path: "images/clothes/outfits-sets/camouflage-hello-outfit/SaveClip.App_479973347_17998755023733646_8809387396266881726_n.jpg", label: "Pinafore Outfit View", fit: "cover" },
+      { path: "images/clothes/outfits-sets/camouflage-hello-outfit/SaveClip.App_480452462_17998755050733646_2097727119995763051_n.jpg", label: "Pocket & Strap Detail", fit: "cover" },
     ],
     description:
       "Fine-wale rust pinafore dress layered over a crisp ribbed ivory long-sleeve tee. Placeholder demo item.",
@@ -147,8 +147,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Warm Cream", "Dusty Rose", "Soft Sage"],
     price: 48000,
     imageSlots: [
-      { path: "products/cloud-heavy-baby-blanket/01.webp", label: "Folded Ribbon Presentation", fit: "cover" },
-      { path: "products/cloud-heavy-baby-blanket/02.webp", label: "Double-Layer Fleece Texture", fit: "cover" },
+      { path: "images/blankets/SaveClip.App_486412326_18003282848733646_4413716092943840569_n.jpg", label: "Folded Ribbon Presentation", fit: "cover" },
+      { path: "images/blankets/SaveClip.App_486723737_18003282857733646_3694724686205970786_n.jpg", label: "Double-Layer Fleece Texture", fit: "cover" },
     ],
     description:
       "Thick, double-layered plush nursery blanket crafted to keep newborns snug in cribs and strollers. Placeholder demo item.",
@@ -173,8 +173,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Light Indigo"],
     price: 54000,
     imageSlots: [
-      { path: "products/baby-bear-denim-overalls/01.webp", label: "Overalls Front View", fit: "cover" },
-      { path: "products/baby-bear-denim-overalls/02.webp", label: "Adjustable Strap Detail", fit: "cover" },
+      { path: "images/clothes/baby-rompers/pink-baby-outfit/SaveClip.App_485852303_18003282251733646_4813653378017709392_n.jpg", label: "Overalls Front View", fit: "cover" },
+      { path: "images/clothes/baby-rompers/pink-dotted-sleeper/SaveClip.App_486633403_18003282221733646_6927035402330215863_n.jpg", label: "Adjustable Strap Detail", fit: "cover" },
     ],
     description:
       "Pre-washed lightweight cotton-denim dungarees with adjustable shoulder buttons and soft jersey lining. Placeholder demo item.",
@@ -198,8 +198,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Oatmeal Cream", "Soft Mint"],
     price: 62000,
     imageSlots: [
-      { path: "products/newborn-three-piece-welcome-set/01.webp", label: "Three-Piece Set Display", fit: "cover" },
-      { path: "products/newborn-three-piece-welcome-set/02.webp", label: "Cardigan & Pants Detail", fit: "cover" },
+      { path: "images/clothes/outfits-sets/camouflage-hello-outfit/SaveClip.App_479973347_17998755023733646_8809387396266881726_n.jpg", label: "Three-Piece Set Display", fit: "cover" },
+      { path: "images/clothes/outfits-sets/camouflage-hello-outfit/SaveClip.App_480452462_17998755050733646_2097727119995763051_n.jpg", label: "Cardigan & Pants Detail", fit: "cover" },
     ],
     description:
       "Coordinated cardigan, inner bodysuit, and footed trousers designed as a thoughtful newborn gift set. Placeholder demo item.",
@@ -224,8 +224,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Honey Mustard", "Warm Ivory"],
     price: 65000,
     imageSlots: [
-      { path: "products/honey-knit-sweater-two-piece/01.webp", label: "Knit Sweater & Pants", fit: "cover" },
-      { path: "products/honey-knit-sweater-two-piece/02.webp", label: "Cable Knit Stitch", fit: "cover" },
+      { path: "images/clothes/sweaters-cardigans/cream-colorblock-cardigan/SaveClip.App_474560426_17996213189733646_505169106578647276_n.jpg", label: "Knit Sweater & Pants", fit: "cover" },
+      { path: "images/clothes/sweaters-cardigans/cream-navy-panda-cardigan/SaveClip.App_473598482_17996213216733646_8064011680436848062_n.jpg", label: "Cable Knit Stitch", fit: "cover" },
     ],
     description:
       "Breathable cotton-blend knit pullover and matching ribbed trousers in cheerful honey mustard. Placeholder demo item.",
@@ -249,8 +249,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Crimson & Charcoal"],
     price: 60000,
     imageSlots: [
-      { path: "products/boys-crimson-collar-two-piece/01.webp", label: "Full Outfit Hanging", fit: "cover" },
-      { path: "products/boys-crimson-collar-two-piece/02.webp", label: "Collar & Button Detail", fit: "cover" },
+      { path: "images/clothes/outfits-sets/green-grey-tracksuit/SaveClip.App_486625940_18003282431733646_8336057826001240687_n.jpg", label: "Full Outfit Hanging", fit: "cover" },
+      { path: "images/clothes/outfits-sets/grey-green-multipiece-outfit/SaveClip.App_480777658_17999339741733646_7505551950173262631_n.jpg", label: "Collar & Button Detail", fit: "cover" },
     ],
     description:
       "Smart-casual boys' two-piece outfit pairing a crimson long-sleeve top with tailored stretch trousers. Placeholder demo item.",
@@ -274,8 +274,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Burgundy Trim", "Mustard & Cream"],
     price: 45000,
     imageSlots: [
-      { path: "products/tiny-explorer-canvas-backpack/01.webp", label: "Backpack Front View", fit: "contain" },
-      { path: "products/tiny-explorer-canvas-backpack/02.webp", label: "Interior Pocket View", fit: "contain" },
+      { path: "images/backpacks/SaveClip.App_475531953_17996813192733646_6896767338634237291_n.jpg", label: "Backpack Front View", fit: "contain" },
+      { path: "images/backpacks/SaveClip.App_475812086_17996813156733646_1324764405696391786_n.jpg", label: "Interior Pocket View", fit: "contain" },
     ],
     description:
       "Padded, lightweight daycare backpack sized comfortably for toddlers with easy-pull zippers and side bottle sleeve. Placeholder demo item.",
@@ -300,8 +300,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Cream Quilted", "Soft Taupe"],
     price: 78000,
     imageSlots: [
-      { path: "products/quilted-nursery-diaper-tote/01.webp", label: "Nursery Tote Front", fit: "contain" },
-      { path: "products/quilted-nursery-diaper-tote/02.webp", label: "Bottle Compartments", fit: "contain" },
+      { path: "images/backpacks/SaveClip.App_475812086_17996813183733646_8468999588037216718_n.jpg", label: "Nursery Tote Front", fit: "contain" },
+      { path: "images/backpacks/SaveClip.App_475871032_17996813111733646_5711553282616352727_n.jpg", label: "Bottle Compartments", fit: "contain" },
     ],
     description:
       "Structured quilted baby bag with insulated bottle pockets and stroller straps for organized outings. Placeholder demo item.",
@@ -325,8 +325,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Pure Ivory", "Blush Sand"],
     price: 38000,
     imageSlots: [
-      { path: "products/organic-cotton-wrap-romper/01.webp", label: "Wrap Front View", fit: "cover" },
-      { path: "products/organic-cotton-wrap-romper/02.webp", label: "Side Tie Detail", fit: "cover" },
+      { path: "images/clothes/baby-rompers/purple-patterned-footed-romper/SaveClip.App_487147436_18003282209733646_2807930888634876164_n.jpg", label: "Wrap Front View", fit: "cover" },
+      { path: "images/clothes/baby-rompers/purple-pink-romper/SaveClip.App_487433514_18003282230733646_7314014774164335097_n.jpg", label: "Side Tie Detail", fit: "cover" },
     ],
     description:
       "Side-tie newborn wrap romper that dresses baby gently without pulling over the head. Placeholder demo item.",
@@ -350,8 +350,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Forest Sage", "Warm Cream"],
     price: 49000,
     imageSlots: [
-      { path: "products/botanical-button-cardigan/01.webp", label: "Cardigan Front", fit: "cover" },
-      { path: "products/botanical-button-cardigan/02.webp", label: "Wood Button Detail", fit: "cover" },
+      { path: "images/clothes/sweaters-cardigans/green-animal-cardigan/SaveClip.App_475125607_17996213213733646_1256857143115955377_n.jpg", label: "Cardigan Front", fit: "cover" },
+      { path: "images/clothes/sweaters-cardigans/pink-striped-cardigans/SaveClip.App_475106372_17996213180733646_3875564520276790612_n.jpg", label: "Wood Button Detail", fit: "cover" },
     ],
     description:
       "Lightweight everyday layering cardigan with smooth wooden buttons and rolled cuff sleeves. Placeholder demo item.",
@@ -375,8 +375,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Berry Rose", "Ivory"],
     price: 56000,
     imageSlots: [
-      { path: "products/girls-floral-collar-two-piece/01.webp", label: "Outfit Front View", fit: "cover" },
-      { path: "products/girls-floral-collar-two-piece/02.webp", label: "Embroidered Collar", fit: "cover" },
+      { path: "images/clothes/outfits-sets/grey-striped-shirt-shorts/SaveClip.App_481318155_17999339747733646_8483852738511269012_n.jpg", label: "Outfit Front View", fit: "cover" },
+      { path: "images/clothes/outfits-sets/grey-tracksuit/SaveClip.App_486871653_18003282389733646_3494097141412169142_n.jpg", label: "Embroidered Collar", fit: "cover" },
     ],
     description:
       "Sweet scalloped collar blouse paired with pleated cotton-linen trousers for girls 12 months to 3 years. Placeholder demo item.",
@@ -400,8 +400,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Wine Burgundy", "Cream"],
     price: 85000,
     imageSlots: [
-      { path: "products/teen-girls-pleated-co-ord/01.webp", label: "Co-Ord Full View", fit: "cover" },
-      { path: "products/teen-girls-pleated-co-ord/02.webp", label: "Pleat & Trim Detail", fit: "cover" },
+      { path: "images/clothes/outfits-sets/green-grey-tracksuit/SaveClip.App_486625940_18003282431733646_8336057826001240687_n.jpg", label: "Co-Ord Full View", fit: "cover" },
+      { path: "images/clothes/outfits-sets/grey-green-multipiece-outfit/SaveClip.App_480777658_17999339741733646_7505551950173262631_n.jpg", label: "Pleat & Trim Detail", fit: "cover" },
     ],
     description:
       "Tailored two-piece occasion outfit sized for older girls up to 14 years. Placeholder demo item.",
@@ -426,8 +426,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Warm Caramel", "Ivory"],
     price: 76000,
     imageSlots: [
-      { path: "products/velvet-fleece-fur-hooded-set/01.webp", label: "Hooded Fur Set", fit: "cover" },
-      { path: "products/velvet-fleece-fur-hooded-set/02.webp", label: "Fleece Lining Detail", fit: "cover" },
+      { path: "images/clothes/sweaters-cardigans/pink-striped-cardigans/SaveClip.App_475151929_17996213171733646_2113003872358442654_n.jpg", label: "Hooded Fur Set", fit: "cover" },
+      { path: "images/clothes/sweaters-cardigans/red-embroidered-cardigan/SaveClip.App_474613363_17996213225733646_7360537779296133311_n.jpg", label: "Fleece Lining Detail", fit: "cover" },
     ],
     description:
       "Ultra-soft hooded fur jacket and matching pants built for evening warmth from 0 to 24 months. Placeholder demo item.",
@@ -451,8 +451,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Stone Beige", "Sky Blue"],
     price: 51000,
     imageSlots: [
-      { path: "products/waffle-knit-baby-bib-overalls/01.webp", label: "Waffle Overalls View", fit: "cover" },
-      { path: "products/waffle-knit-baby-bib-overalls/02.webp", label: "Waffle Weave Close-Up", fit: "cover" },
+      { path: "images/clothes/baby-rompers/purple-patterned-footed-romper/SaveClip.App_487147436_18003282209733646_2807930888634876164_n.jpg", label: "Waffle Overalls View", fit: "cover" },
+      { path: "images/clothes/baby-rompers/purple-pink-romper/SaveClip.App_487433514_18003282230733646_7314014774164335097_n.jpg", label: "Waffle Weave Close-Up", fit: "cover" },
     ],
     description:
       "Textured waffle-cotton bib overalls with concealed leg snaps and roomy seat cut for diapers. Placeholder demo item.",
@@ -476,8 +476,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Ivory Blossom"],
     price: 52000,
     imageSlots: [
-      { path: "products/quilted-floral-crib-blanket/01.webp", label: "Quilted Blanket Spread", fit: "cover" },
-      { path: "products/quilted-floral-crib-blanket/02.webp", label: "Quilt Stitch Detail", fit: "cover" },
+      { path: "images/blankets/SaveClip.App_486747902_18003282836733646_5663356238310309347_n.jpg", label: "Quilted Blanket Spread", fit: "cover" },
+      { path: "images/blankets/SaveClip.App_486412326_18003282848733646_4413716092943840569_n.jpg", label: "Quilt Stitch Detail", fit: "cover" },
     ],
     description:
       "Heirloom-feel cotton quilted blanket with breathable batting for peaceful sleep and tummy time. Placeholder demo item.",
@@ -501,8 +501,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Royal Blue", "Warm Grey"],
     price: 44000,
     imageSlots: [
-      { path: "products/cotton-henley-baby-romper/01.webp", label: "Henley Romper Front", fit: "cover" },
-      { path: "products/cotton-henley-baby-romper/02.webp", label: "Chest Pocket Detail", fit: "cover" },
+      { path: "images/clothes/baby-rompers/white-printed-footed-romper/SaveClip.App_487174314_18003282239733646_1662181239180983755_n.jpg", label: "Henley Romper Front", fit: "cover" },
+      { path: "images/clothes/baby-rompers/white-text-print-footed-romper/SaveClip.App_486938483_18003282212733646_112539757357065881_n.jpg", label: "Chest Pocket Detail", fit: "cover" },
     ],
     description:
       "Lightweight warm-weather cotton romper with wooden collar buttons and neat cuffs. Placeholder demo item.",
@@ -528,8 +528,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Deep Burgundy"],
     price: 75000,
     imageSlots: [
-      { path: "products/vault-royal-velvet-party-dress/01.webp", label: "Velvet Dress Front", fit: "cover" },
-      { path: "products/vault-royal-velvet-party-dress/02.webp", label: "Sleeve Ruffles Detail", fit: "cover" },
+      { path: "images/clothes/outfits-sets/grey-striped-shirt-shorts/SaveClip.App_481318155_17999339747733646_8483852738511269012_n.jpg", label: "Velvet Dress Front", fit: "cover" },
+      { path: "images/clothes/outfits-sets/grey-tracksuit/SaveClip.App_486871653_18003282389733646_3494097141412169142_n.jpg", label: "Sleeve Ruffles Detail", fit: "cover" },
     ],
     description:
       "Rich velvet occasion dress queued in the store vault for upcoming weekend release. Placeholder demo item.",
@@ -553,8 +553,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Sand & Olive"],
     price: 59000,
     imageSlots: [
-      { path: "products/vault-safari-linen-two-piece/01.webp", label: "Linen Shirt & Shorts", fit: "cover" },
-      { path: "products/vault-safari-linen-two-piece/02.webp", label: "Button Placket Detail", fit: "cover" },
+      { path: "images/clothes/outfits-sets/navy-cream-tracksuit/SaveClip.App_486656622_18003282401733646_1126380970433209328_n.jpg", label: "Linen Shirt & Shorts", fit: "cover" },
+      { path: "images/clothes/outfits-sets/navy-orange-striped-outfit/SaveClip.App_480698659_17999339762733646_7051547895789907524_n.jpg", label: "Button Placket Detail", fit: "cover" },
     ],
     description:
       "Breezy cotton-linen shirt and drawstring shorts for sunny days in Kampala. Queued in vault.",
@@ -578,7 +578,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Ivory Cream"],
     price: 55000,
     imageSlots: [
-      { path: "products/vault-cloud-sherpa-cardigan/01.webp", label: "Sherpa Cardigan Front", fit: "cover" },
+      { path: "images/clothes/sweaters-cardigans/black-white-striped-cardigan/SaveClip.App_475135235_17996213129733646_7611867040681619369_n.jpg", label: "Sherpa Cardigan Front", fit: "cover" },
     ],
     description:
       "Warm sherpa fleece baby cardigan with cozy hood ears. Ready to publish from vault.",
@@ -602,7 +602,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Blush Pink", "Lavender"],
     price: 42000,
     imageSlots: [
-      { path: "products/vault-bunny-mini-backpack/01.webp", label: "Mini Backpack View", fit: "contain" },
+      { path: "images/backpacks/SaveClip.App_475903807_17996813165733646_4172637169503487344_n.jpg", label: "Mini Backpack View", fit: "contain" },
     ],
     description:
       "Soft quilted toddler backpack with adjustable chest strap. Queued in store vault.",
@@ -626,7 +626,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Warm Peach", "Butter Yellow"],
     price: 40000,
     imageSlots: [
-      { path: "products/vault-footed-hospital-romper/01.webp", label: "Footed Romper & Hat", fit: "cover" },
+      { path: "images/clothes/baby-rompers/pink-baby-outfit/SaveClip.App_485852303_18003282251733646_4813653378017709392_n.jpg", label: "Footed Romper & Hat", fit: "cover" },
     ],
     description:
       "Combed cotton footed sleeper with fold-over scratch mittens and matching cap. Queued in vault.",
@@ -650,7 +650,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Navy Gingham"],
     price: 53000,
     imageSlots: [
-      { path: "products/vault-gingham-play-overalls/01.webp", label: "Gingham Overalls Front", fit: "cover" },
+      { path: "images/clothes/baby-rompers/white-printed-footed-romper/SaveClip.App_487174314_18003282239733646_1662181239180983755_n.jpg", label: "Gingham Overalls Front", fit: "cover" },
     ],
     description:
       "Crisp yarn-dyed gingham overalls lined in soft cotton voile. Queued in store vault.",
@@ -674,7 +674,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Almond Cream"],
     price: 54000,
     imageSlots: [
-      { path: "products/vault-merino-weave-blanket/01.webp", label: "Pointelle Blanket Fold", fit: "cover" },
+      { path: "images/blankets/SaveClip.App_486723737_18003282857733646_3694724686205970786_n.jpg", label: "Pointelle Blanket Fold", fit: "cover" },
     ],
     description:
       "Breathable open-knit cotton crib blanket with scalloped trim. Queued in store vault.",
@@ -698,7 +698,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     colors: ["Cobalt Blue & Grey"],
     price: 69000,
     imageSlots: [
-      { path: "products/vault-three-piece-hoodie-jogger/01.webp", label: "Three-Piece Set Front", fit: "cover" },
+      { path: "images/clothes/outfits-sets/red-tracksuit/SaveClip.App_487155082_18003282413733646_3265950631359242741_n.jpg", label: "Three-Piece Set Front", fit: "cover" },
     ],
     description:
       "Layered quilted vest, soft cotton hoodie, and jogger trousers for active boys 1 to 5 years. Queued in vault.",
